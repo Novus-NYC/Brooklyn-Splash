@@ -1,6 +1,7 @@
 export default function ContactPage() {
   return (
-    <div className="space-y-6">
+    // Temporary template content: the real Contact page comes in a later milestone
+    <div className="wrap space-y-6 pb-16 pt-32">
       <h1 className="text-3xl font-bold">Contact</h1>
       <p className="text-gray-600">
         Replace this with contact info (phone, email, address) and/or a contact form.

@@ -2,11 +2,87 @@
 @tailwind components;
 @tailwind utilities;
 
-html, body {
-  padding: 0;
-  margin: 0;
+/* Base element styles shared by every page */
+@layer base {
+  html {
+    /* Keeps anchor targets from hiding under the fixed navbar */
+    scroll-padding-top: 96px;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-base text-ink antialiased;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  h2 {
+    @apply font-extrabold;
+    font-size: clamp(2rem, 4vw, 3.125rem);
+    letter-spacing: -0.5px;
+  }
+
+  h3 {
+    @apply text-[22px] font-extrabold;
+  }
+
+  :focus-visible {
+    @apply rounded-md outline outline-[3px] outline-offset-[3px] outline-brand-orange;
+  }
+
+  /* Stops the page behind the mobile menu from scrolling */
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
 }
 
-* {
-  box-sizing: border-box;
+/* Small reusable classes for patterns repeated across pages */
+@layer components {
+  /* Shared content width and side padding */
+  .wrap {
+    @apply mx-auto w-full max-w-site;
+    padding-inline: max(4vw, 18px);
+  }
+
+  /* Vertical rhythm for a page section */
+  .band {
+    padding-block: clamp(56px, 7vw, 104px);
+  }
+
+  /* The handwritten accent word from the logo, e.g. "the Brooklyn way." */
+  .script {
+    @apply font-script font-normal tracking-normal text-brand-orange-text;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-btn border-2 border-transparent px-5 py-3 text-base font-bold transition duration-200 hover:-translate-y-0.5;
+  }
+  .btn-primary {
+    @apply bg-brand-orange text-ink hover:bg-brand-orange-hover;
+  }
+  .btn-blue {
+    @apply bg-brand-blue text-white;
+  }
+  /* Outline button; takes its color from the surrounding text */
+  .btn-ghost {
+    @apply border-current bg-transparent;
+  }
+}
+
+/* Reduced motion: keep every final state, skip the movement */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

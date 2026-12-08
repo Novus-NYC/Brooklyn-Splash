@@ -1,6 +1,7 @@
 export default function HomePage() {
   return (
-    <div className="space-y-8">
+    // Temporary template content: the real homepage is the next milestone
+    <div className="wrap space-y-8 pb-16 pt-32">
       <h1 className="text-4xl font-bold">
         Welcome to Business Name
       </h1>
