@@ -44,10 +44,14 @@ function WashCollage() {
           />
         </div>
       </div>
-      <p className="absolute bottom-[6%] left-[2%] -rotate-6 rounded-[16px] bg-brand-orange px-5 py-3 text-ink shadow-[0_12px_28px_rgba(0,0,0,0.35)]">
+      {/* Orange like a button, so it works as one */}
+      <a
+        href="#packages"
+        className="absolute bottom-[6%] left-[2%] -rotate-6 rounded-[16px] bg-brand-orange px-5 py-3 text-ink shadow-[0_12px_28px_rgba(0,0,0,0.35)] transition hover:-rotate-3 hover:bg-brand-orange-hover"
+      >
         <span className="block text-xs font-extrabold uppercase tracking-[1.5px]">Washes from</span>
         <span className="block font-display text-[clamp(32px,3.4vw,44px)] leading-none">${startingPrice}+</span>
-      </p>
+      </a>
     </div>
   )
 }

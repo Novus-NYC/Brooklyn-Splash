@@ -91,7 +91,7 @@ export default function Footer() {
             <span>
               © {year} {site.legalName}
             </span>
-            <a href="https://novusnyc.org" target="_blank" rel="noreferrer" className="hover:text-white">
+            <a href="https://novusnyc.org" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center hover:text-white">
               Made by Novus
             </a>
           </div>

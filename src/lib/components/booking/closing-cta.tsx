@@ -14,7 +14,7 @@ export default function ClosingCta() {
             Ready for a <span className="accent-word">splash?</span>
           </h2>
           <p className="lead mt-5">
-            Tell us what you need and we’ll call or text to confirm. Or pull up to the lot at {site.address.street}, open every day from {site.hours.time}.
+            Tell us what you need and we’ll call or text to confirm. Or just pull up to the lot.
           </p>
           <a href={site.phone.tel} className="btn btn-outline mt-7">
             <PhoneIcon className="size-5" />
@@ -29,7 +29,7 @@ export default function ClosingCta() {
               <p className="mt-1 text-muted">Gift certificates work for any package at the lot.</p>
               <Link
                 href={ctas.gift.href}
-                className="group mt-1 inline-block py-2 font-bold text-navy underline underline-offset-4 hover:text-brand-blue"
+                className="group mt-1 inline-block py-2.5 font-bold text-navy underline underline-offset-4 hover:text-brand-blue"
               >
                 Ask about gift{" "}
                 <span className="whitespace-nowrap">

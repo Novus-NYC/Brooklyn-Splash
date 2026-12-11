@@ -18,7 +18,13 @@ const fieldClass =
 
 // TODO: there is no form inbox yet, so the request opens the visitor's messages app addressed
 // to the business phone. Swap in a form service once the owner picks where requests go.
-export default function BookingForm({ initialPlace = "lot" }: { initialPlace?: Place }) {
+type BookingFormProps = {
+  initialPlace?: Place
+  // The step title is the heading of the form, so match it to the page outline
+  headingLevel?: "h2" | "h3"
+}
+
+export default function BookingForm({ initialPlace = "lot", headingLevel: Heading = "h3" }: BookingFormProps) {
   const id = useId()
   const [step, setStep] = useState<1 | 2>(1)
   const [place, setPlace] = useState<Place>(initialPlace)
@@ -66,9 +72,9 @@ export default function BookingForm({ initialPlace = "lot" }: { initialPlace?: P
   return (
     <form onSubmit={handleSubmit} noValidate aria-labelledby={`${id}-title`} className="rounded-[20px] border border-line bg-surface p-6 sm:p-8">
       <div className="flex items-baseline justify-between gap-4">
-        <h3 id={`${id}-title`} className="text-[22px]">
+        <Heading id={`${id}-title`} className="text-[22px]">
           {step === 1 ? "Your wash" : "Your details"}
-        </h3>
+        </Heading>
         <p className="text-sm font-bold text-muted" aria-live="polite">
           Step {step} of 2
         </p>

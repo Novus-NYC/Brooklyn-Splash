@@ -68,7 +68,8 @@ export default function ReviewsSection() {
 
         <ul className="mt-8 grid gap-5 md:grid-cols-3">
           {moreReviews.map((review, i) => (
-            <li key={review.name}>
+            // Phones show one, the Reviews page has the rest
+            <li key={review.name} className={i > 0 ? "max-md:hidden" : undefined}>
               <Reveal delay={i * 60} className="flex h-full flex-col rounded-[20px] border border-line bg-surface p-6">
                 <Stars />
                 <blockquote className="mt-3 flex-1">“{review.text}”</blockquote>

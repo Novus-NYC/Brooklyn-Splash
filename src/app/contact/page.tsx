@@ -4,7 +4,7 @@ import BookingForm, { type Place } from "@/lib/components/booking/booking-form"
 import PageHero from "@/lib/components/layout/page-hero"
 import { ClockIcon, PhoneIcon, PinIcon } from "@/lib/components/ui/icons"
 import Reveal from "@/lib/components/ui/reveal"
-import { site } from "@/lib/data/site"
+import { ctas, site } from "@/lib/data/site"
 
 export const metadata: Metadata = {
   title: "Contact & booking",
@@ -53,25 +53,25 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
                 className="object-cover object-[40%_center]"
               />
             </div>
-            <p className="absolute bottom-0 right-4 rotate-3 rounded-[14px] bg-brand-orange px-4 py-2.5 font-display text-[clamp(18px,2vw,22px)] text-ink shadow-[0_12px_28px_rgba(0,0,0,0.35)]">
-              Or we come to you
-            </p>
+            {/* Orange like a button, so it works as one: opens the form on the van option */}
+            <a
+              href={`${ctas.van.href}#book`}
+              className="absolute bottom-0 right-4 rotate-3 rounded-[14px] bg-brand-orange px-4 py-2.5 font-display text-[clamp(18px,2vw,22px)] text-ink shadow-[0_12px_28px_rgba(0,0,0,0.35)] transition hover:rotate-1 hover:bg-brand-orange-hover"
+            >
+              Or we come to you →
+            </a>
           </div>
         }
       />
 
-      <section aria-labelledby="book-title" className="band bg-surface pt-8 md:pt-12">
+      <section id="book" aria-label="Book a wash" className="band bg-surface pt-8 md:pt-12">
         <div className="wrap grid items-start gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
           <Reveal>
-            <h2 id="book-title">Book a wash</h2>
-            <p className="lead mt-3">Two quick steps, then we confirm by call or text.</p>
-            <div className="mt-8">
-              <BookingForm initialPlace={startingPlace(mode)} />
-            </div>
+            <BookingForm initialPlace={startingPlace(mode)} headingLevel="h2" />
           </Reveal>
 
           <Reveal delay={60} className="lg:pt-2">
-            <h3 className="text-[26px]">Find the lot</h3>
+            <h2 className="text-[26px]">Find the lot</h2>
             <ul className="mt-6 grid gap-5 border-t-[3px] border-navy pt-6 text-lg">
               <li className="flex gap-3">
                 <PinIcon className="mt-2.5 size-6 shrink-0 text-brand-orange-text" />
