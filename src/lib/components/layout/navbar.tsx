@@ -4,21 +4,17 @@ import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
-import { ctas, navLinks, site } from "@/lib/site"
-import { MenuIcon } from "./icons"
+import { ctas, navLinks, site } from "@/lib/data/site"
+import { MenuIcon } from "@/lib/components/ui/icons"
+
+const photoHeroRoutes = ["/"]
 
 export default function Navbar() {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
-  // Pages with a photo hero mark it with data-hero; the navbar sits on top of it
-  const [overHero, setOverHero] = useState(true)
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef = useRef<HTMLDialogElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => {
-    setOverHero(document.querySelector("[data-hero]") !== null)
-  }, [pathname])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -27,7 +23,8 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
-  // Solid white bar once content scrolls under it, or on pages without a photo hero
+  // Transparent over the photo hero until the page scrolls. Add routes here as they get photo heroes.
+  const overHero = photoHeroRoutes.includes(pathname)
   const solid = scrolled || !overHero
 
   function openMenu() {
@@ -39,7 +36,7 @@ export default function Navbar() {
     menuRef.current?.close()
   }
 
-  // Runs however the menu closes (Close button, a link, or the Escape key)
+  // Runs for every way the dialog closes, including the Escape key
   function handleMenuClose() {
     setMenuOpen(false)
     menuButtonRef.current?.focus()
@@ -54,13 +51,12 @@ export default function Navbar() {
       }`}
     >
       <div className="wrap flex h-20 items-center justify-between gap-4">
-        <Link href="/" className="shrink-0">
+        <Link href="/" aria-label={`${site.name} home`} className="shrink-0">
           <Image
-            src="/images/logo.png"
-            alt="Brooklyn Splash home"
-            width={700}
-            height={342}
-            className={`h-12 w-auto lg:h-16 ${solid ? "" : "drop-shadow-md"}`}
+            {...site.logo}
+            alt=""
+            preload
+            className={`h-14 w-auto lg:h-[68px] ${solid ? "" : "drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)]"}`}
           />
         </Link>
 
@@ -83,7 +79,7 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href={ctas.book.href} className="btn btn-primary min-h-11 px-4 text-sm lg:min-h-12 lg:px-5 lg:text-base">
+          <Link href={ctas.book.href} className="btn btn-primary min-h-11 whitespace-nowrap px-3.5 text-sm lg:min-h-12 lg:px-5 lg:text-base">
             {ctas.book.label}
           </Link>
           <button
@@ -100,7 +96,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile menu. A native dialog keeps keyboard focus inside and closes on Escape. */}
       <dialog
         ref={menuRef}
         id="mobile-menu"
@@ -110,7 +105,7 @@ export default function Navbar() {
       >
         <div className="wrap flex min-h-full flex-col py-4">
           <div className="flex h-16 items-center justify-between">
-            <Image src="/images/logo.png" alt="" width={700} height={342} className="h-12 w-auto" />
+            <Image {...site.logo} alt="" className="h-14 w-auto" />
             <button type="button" onClick={closeMenu} className="btn btn-ghost text-ink">
               Close
             </button>

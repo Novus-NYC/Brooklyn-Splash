@@ -1,52 +1,86 @@
 import type { Metadata } from "next"
-import { Archivo, DM_Sans, Yellowtail } from "next/font/google"
+import { Kaushan_Script, Nunito, Titan_One } from "next/font/google"
 import "./globals.css"
-import Navbar from "@/lib/components/navbar"
-import Footer from "@/lib/components/footer"
-import { site } from "@/lib/site"
+import Footer from "@/lib/components/layout/footer"
+import Navbar from "@/lib/components/layout/navbar"
+import { site, siteUrl, socials } from "@/lib/data/site"
 
-// Fonts are downloaded at build time and served from this site (no Google request in the browser)
-const archivo = Archivo({
-  subsets: ["latin"],
-  weight: ["600", "800", "900"],
-  variable: "--font-archivo",
-  display: "swap",
-})
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-dm-sans",
-  display: "swap",
-})
-
-const yellowtail = Yellowtail({
+const titanOne = Titan_One({
   subsets: ["latin"],
   weight: "400",
-  variable: "--font-yellowtail",
+  variable: "--font-titan",
   display: "swap",
 })
 
-// Defaults for every page. Each page sets its own title, and the template adds "| Brooklyn Splash".
-// TODO: add metadataBase and an Open Graph image once the production domain is known.
+const nunito = Nunito({
+  subsets: ["latin"],
+  weight: ["400", "600", "700", "800"],
+  style: ["normal", "italic"],
+  variable: "--font-nunito",
+  display: "swap",
+})
+
+const kaushan = Kaushan_Script({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-kaushan",
+  display: "swap",
+})
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${site.name} | Hand car wash in Brooklyn`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    locale: "en_US",
+  },
+}
+
+// schema.org data for search engines
+const businessData = {
+  "@context": "https://schema.org",
+  "@type": "AutoWash",
+  name: site.name,
+  description: site.description,
+  url: siteUrl,
+  image: `${siteUrl}/images/crew-foam.jpg`,
+  logo: `${siteUrl}${site.logo.src}`,
+  telephone: site.phone.tel.replace("tel:", ""),
+  openingHours: site.hours.schema,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    postalCode: site.address.zip,
+    addressCountry: "US",
+  },
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: site.rating.score,
+    reviewCount: site.rating.reviewCount,
+  },
+  sameAs: socials.map((social) => social.href),
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${dmSans.variable} ${yellowtail.variable}`}>
+    <html lang="en" className={`${titanOne.variable} ${nunito.variable} ${kaushan.variable}`}>
       <body className="flex min-h-screen flex-col">
+        <script
+          type="application/ld+json"
+          // Escaping "<" means the data can never close the script tag
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessData).replace(/</g, "\\u003c") }}
+        />
         <a href="#main" className="btn btn-primary absolute -top-20 left-2 z-50 focus:top-2">
           Skip to content
         </a>
         <Navbar />
-        {/* No width limit here: each section sets its own width so photo heroes can run edge to edge */}
         <main id="main" className="flex-1">
           {children}
         </main>
