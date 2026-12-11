@@ -1,24 +1,21 @@
+import ClosingCta from "@/lib/components/booking/closing-cta"
+import DifferenceSection from "@/lib/components/home/difference-section"
+import Hero from "@/lib/components/home/hero"
+import PricesSection from "@/lib/components/home/prices-section"
+import ReviewsSection from "@/lib/components/home/reviews-section"
+import SocialsSection from "@/lib/components/home/socials-section"
+import WaysSection from "@/lib/components/home/ways-section"
+
 export default function HomePage() {
   return (
-    // Temporary template content: the real homepage is the next milestone
-    <div className="wrap space-y-8 pb-16 pt-32">
-      <h1 className="text-4xl font-bold">
-        Welcome to Business Name
-      </h1>
-
-      <p className="text-lg text-gray-600">
-        Replace this section with a strong value proposition.
-      </p>
-
-      <div className="flex gap-4">
-        <button className="px-6 py-3 bg-black text-white rounded-md">
-          Primary Action
-        </button>
-
-        <button className="px-6 py-3 border rounded-md">
-          Secondary Action
-        </button>
-      </div>
-    </div>
+    <>
+      <Hero />
+      <PricesSection />
+      <WaysSection />
+      <DifferenceSection />
+      <ReviewsSection />
+      <SocialsSection />
+      <ClosingCta />
+    </>
   )
 }
