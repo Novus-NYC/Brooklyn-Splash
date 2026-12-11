@@ -20,7 +20,7 @@ const address = {
 
 const rating = {
   score: 4.9,
-  reviewCount: 78,
+  reviewCount: 79,
   source: "Google",
 }
 
@@ -47,6 +47,7 @@ export const site = {
   maps: {
     place: "https://www.google.com/maps/search/?api=1&query=Brooklyn+Splash+225+Montauk+Ave+Brooklyn+NY+11208",
     directions: "https://www.google.com/maps/dir/?api=1&destination=225+Montauk+Ave+Brooklyn+NY+11208",
+    embed: "https://maps.google.com/maps?q=Brooklyn+Splash,+225+Montauk+Ave,+Brooklyn,+NY+11208&z=16&output=embed",
   },
   // "schema" is the search engine format, which requires 24-hour times
   hours: { days: "Open daily", time: "11 AM to 6 PM", schema: "Mo-Su 11:00-18:00" },
@@ -68,5 +69,6 @@ export const navLinks: NavLink[] = [
 
 export const ctas = {
   book: { label: "Book a wash", href: "/contact" },
-  van: { label: "Request the van", href: "/contact?mode=mobile" },
+  van: { label: "Request the van", href: "/contact?mode=van" },
+  gift: { label: "Ask about gift certificates", href: "/contact?mode=gift" },
 } satisfies Record<string, NavLink>

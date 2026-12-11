@@ -11,6 +11,8 @@ type PageHeroProps = {
   // Right-hand artwork, different on every page
   art: React.ReactNode
   tone?: "navy" | "blue"
+  // Background of the section below, so the splash runs straight into it
+  next?: "canvas" | "surface"
 }
 
 const tones = {
@@ -19,7 +21,7 @@ const tones = {
 }
 
 // Shared hero for every page except the homepage: same structure, its own art and tone.
-export default function PageHero({ id, eyebrow, title, lead, actions, art, tone = "navy" }: PageHeroProps) {
+export default function PageHero({ id, eyebrow, title, lead, actions, art, tone = "navy", next = "canvas" }: PageHeroProps) {
   const colors = tones[tone]
   return (
     <section aria-labelledby={id} className={`bubbles relative overflow-hidden text-white ${colors.section}`}>
@@ -59,7 +61,7 @@ export default function PageHero({ id, eyebrow, title, lead, actions, art, tone 
         back={colors.back}
         backOpacity={0.55}
         edge="#FC4E00"
-        front="#F2F6FB"
+        front={next === "canvas" ? "#F2F6FB" : "#FFFFFF"}
         accent="#FFFFFF"
         className={`-mb-px ${wideSplashHeight}`}
       />

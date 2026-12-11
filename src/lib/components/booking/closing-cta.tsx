@@ -28,7 +28,7 @@ export default function ClosingCta() {
               {/* TODO: add gift certificate amounts once confirmed with the owner. */}
               <p className="mt-1 text-muted">Gift certificates work for any package at the lot.</p>
               <Link
-                href={`${ctas.book.href}?service=${encodeURIComponent("Gift certificate")}`}
+                href={ctas.gift.href}
                 className="group mt-1 inline-block py-2 font-bold text-navy underline underline-offset-4 hover:text-brand-blue"
               >
                 Ask about gift{" "}

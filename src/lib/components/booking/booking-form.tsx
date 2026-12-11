@@ -5,11 +5,12 @@ import { packages, vehicleSizes } from "@/lib/data/packages"
 import { site } from "@/lib/data/site"
 import { ArrowIcon } from "@/lib/components/ui/icons"
 
-type Place = "lot" | "van"
+export type Place = "lot" | "van" | "gift"
 
 const placeOptions: { id: Place; label: string; hint: string }[] = [
   { id: "lot", label: "At the lot", hint: site.address.street },
   { id: "van", label: "Mobile van", hint: "Pressure washing" },
+  { id: "gift", label: "Gift certificate", hint: "For any package" },
 ]
 
 const fieldClass =
@@ -17,10 +18,10 @@ const fieldClass =
 
 // TODO: there is no form inbox yet, so the request opens the visitor's messages app addressed
 // to the business phone. Swap in a form service once the owner picks where requests go.
-export default function BookingForm() {
+export default function BookingForm({ initialPlace = "lot" }: { initialPlace?: Place }) {
   const id = useId()
   const [step, setStep] = useState<1 | 2>(1)
-  const [place, setPlace] = useState<Place>("lot")
+  const [place, setPlace] = useState<Place>(initialPlace)
   const [pkg, setPkg] = useState(packages.find((p) => p.popular)?.name ?? packages[0].name)
   const [size, setSize] = useState<string>(vehicleSizes[0].id)
   const [name, setName] = useState("")
@@ -45,7 +46,11 @@ export default function BookingForm() {
     if (!validate()) return
 
     const sizeLabel = vehicleSizes.find((s) => s.id === size)?.label.toLowerCase()
-    const wash = place === "lot" ? `a ${pkg} for my ${sizeLabel} at the lot` : "the mobile pressure washing van"
+    const wash = {
+      lot: `a ${pkg} for my ${sizeLabel} at the lot`,
+      van: "the mobile pressure washing van",
+      gift: "a gift certificate",
+    }[place]
     const body = [
       `Hi Brooklyn Splash! I'd like to book ${wash}.`,
       `Name: ${name.trim()}`,
@@ -76,7 +81,7 @@ export default function BookingForm() {
         <div className="mt-6 grid gap-5">
           <fieldset>
             <legend className="text-sm font-bold">Where</legend>
-            <div className="mt-1.5 grid grid-cols-2 gap-2">
+            <div className="mt-1.5 grid gap-2 sm:grid-cols-3">
               {placeOptions.map((option) => (
                 <label
                   key={option.id}
