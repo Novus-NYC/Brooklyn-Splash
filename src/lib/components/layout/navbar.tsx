@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react"
 import { ctas, navLinks, site } from "@/lib/data/site"
 import { MenuIcon } from "@/lib/components/ui/icons"
 
-const photoHeroRoutes = ["/"]
+const darkHeroRoutes = ["/", "/services"]
 
 export default function Navbar() {
   const pathname = usePathname()
@@ -23,8 +23,8 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
-  // Transparent over the photo hero until the page scrolls. Add routes here as they get photo heroes.
-  const overHero = photoHeroRoutes.includes(pathname)
+  // Transparent over a dark hero until the page scrolls. Add routes here as they get dark heroes.
+  const overHero = darkHeroRoutes.includes(pathname)
   const solid = scrolled || !overHero
 
   function openMenu() {

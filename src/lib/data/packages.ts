@@ -55,3 +55,20 @@ export const mobileServices = [
   "Concrete",
   "Commercial and residential property",
 ]
+
+export type AddOn = {
+  name: string
+  // Starting price in dollars
+  price: number
+}
+
+// TODO: add-on prices come from the Instagram menu. Confirm with the owner before launch.
+export const addOns: AddOn[] = [
+  { name: "Ceramic shampoo", price: 15 },
+  { name: "Tire shine", price: 5 },
+  { name: "Trunk cleaning", price: 5 },
+  { name: "Underbody spray", price: 25 },
+  { name: "Disinfecting fogger", price: 20 },
+  { name: "Engine cleaning", price: 75 },
+  { name: "Air freshener", price: 2 },
+]
