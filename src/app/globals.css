@@ -76,6 +76,11 @@
     display: none;
   }
 
+  /* A page ending on the CTA band keeps its blue sky behind the footer skyline */
+  body:has(main > .cta-band:last-child) .footer-sky {
+    @apply bubbles bg-brand-blue;
+  }
+
   .btn {
     @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-btn border-2 border-transparent px-5 py-3 text-base font-bold transition duration-200 hover:-translate-y-0.5;
   }

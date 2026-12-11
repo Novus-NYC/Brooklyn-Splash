@@ -1,11 +1,29 @@
+import type { Metadata } from "next"
+import AboutHero from "@/lib/components/about/about-hero"
+import CrewSection from "@/lib/components/about/crew-section"
+import RepliesSection from "@/lib/components/about/replies-section"
+import StorySection from "@/lib/components/about/story-section"
+import CtaBand from "@/lib/components/booking/cta-band"
+import { site } from "@/lib/data/site"
+
+export const metadata: Metadata = {
+  title: "About",
+  description: `${site.name} is a Black-owned, brushless hand car wash on ${site.address.street} in ${site.address.city}, open since ${site.opened.month} ${site.opened.year}. Meet John and the crew.`,
+  alternates: { canonical: "/about" },
+}
+
 export default function AboutPage() {
   return (
-    // Temporary template content: the real About page comes in a later milestone
-    <div className="wrap space-y-6 pb-16 pt-32">
-      <h1 className="text-3xl font-bold">About</h1>
-      <p className="text-gray-600">
-        Replace this with the business story, mission, and key details.
-      </p>
-    </div>
+    <>
+      <AboutHero />
+      <StorySection />
+      <CrewSection />
+      <RepliesSection />
+      <CtaBand
+        title="Come say hi to the crew"
+        text="Pull up to the lot any day of the week, or book ahead so we’re ready for you."
+        secondary={{ label: "See prices", href: "/services" }}
+      />
+    </>
   )
 }

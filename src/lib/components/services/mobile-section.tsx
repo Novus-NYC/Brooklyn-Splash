@@ -1,8 +1,8 @@
 import Image from "next/image"
 import Link from "next/link"
 import { mobileServices } from "@/lib/data/packages"
-import { ctas, site } from "@/lib/data/site"
-import { ArrowIcon, PhoneIcon, VanIcon } from "@/lib/components/ui/icons"
+import { ctas } from "@/lib/data/site"
+import { ArrowIcon, VanIcon } from "@/lib/components/ui/icons"
 import Reveal from "@/lib/components/ui/reveal"
 import Splash, { wideSplashHeight } from "@/lib/components/ui/splash"
 
@@ -50,14 +50,10 @@ export default function MobileSection() {
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8">
             <Link href={ctas.van.href} className="btn btn-primary group">
               {ctas.van.label} <ArrowIcon />
             </Link>
-            <a href={site.phone.tel} className="btn btn-ghost hover:bg-white hover:text-brand-blue">
-              <PhoneIcon className="size-5" />
-              {site.phone.display}
-            </a>
           </div>
         </Reveal>
       </div>

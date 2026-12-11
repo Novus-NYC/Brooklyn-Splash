@@ -1,7 +1,5 @@
 import { servicesFaq } from "@/lib/data/faq"
 import { quoteFrom } from "@/lib/data/reviews"
-import { site } from "@/lib/data/site"
-import { PhoneIcon } from "@/lib/components/ui/icons"
 import Reveal from "@/lib/components/ui/reveal"
 
 const priceQuote = "they work with me on the price to do exactly what I need"
@@ -13,15 +11,11 @@ export default function FaqSection() {
       <div className="wrap grid items-start gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
         <Reveal>
           <h2 id="faq-title">Good to know</h2>
-          <p className="lead mt-3">Still not sure which wash you need? Call and ask, we’ll point you to the right one.</p>
-          <a href={site.phone.tel} className="btn btn-outline mt-6">
-            <PhoneIcon className="size-5" />
-            Call {site.phone.display}
-          </a>
-          <figure className="mt-10 max-w-[38ch] border-l-[3px] border-brand-blue pl-4">
+          <p className="lead mt-3">The questions we hear most at the lot.</p>
+          <figure className="mt-8 max-w-[38ch] border-l-[3px] border-brand-blue pl-4">
             <blockquote className="text-lg font-bold leading-snug">“…{priceQuote}.”</blockquote>
             <figcaption className="mt-1 text-sm text-muted">
-              {priceReview.name}, {priceReview.source} on Google
+              {priceReview.name}, {priceReview.source} review
             </figcaption>
           </figure>
         </Reveal>

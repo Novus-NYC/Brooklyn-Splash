@@ -12,8 +12,9 @@ export default function Footer() {
 
   return (
     <footer className="text-navy-text">
-      {/* Keep the padding under a fifth of the splash height so the splash covers the skyline's base */}
-      <div aria-hidden="true" className="relative bg-surface pb-[clamp(11px,1.6vw,32px)]">
+      {/* Keep the padding under a fifth of the splash height so the splash covers the skyline's base.
+          The sky turns blue under a closing CTA band, see .footer-sky in globals.css */}
+      <div aria-hidden="true" className="footer-sky relative bg-surface pb-[clamp(11px,1.6vw,32px)]">
         <SkylineSilhouette fill="#1E3F86" className="block h-[clamp(120px,14vw,230px)] w-full" />
         <Splash
           variant="wide"
