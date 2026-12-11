@@ -66,7 +66,7 @@ export default function Footer() {
 
             <div>
               <p className="mb-3 text-sm font-bold text-white">Follow</p>
-              <ul className="flex gap-2.5">
+              <ul className="grid gap-1.5">
                 {socials.map((social) => {
                   const Icon = socialIcons[social.name]
                   return (
@@ -75,10 +75,13 @@ export default function Footer() {
                         href={social.href}
                         target="_blank"
                         rel="noreferrer"
-                        aria-label={`${social.name} ${social.handle}`}
-                        className="grid size-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-brand-orange hover:text-ink"
+                        className="group inline-flex min-h-11 items-center gap-3 hover:text-white"
                       >
-                        <Icon />
+                        <span className="grid size-9 place-items-center rounded-full bg-white/10 text-white transition-colors group-hover:bg-brand-orange group-hover:text-ink">
+                          <Icon />
+                        </span>
+                        {social.name}
+                        <span className="sr-only"> {social.handle}</span>
                       </a>
                     </li>
                   )
@@ -87,7 +90,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="mt-11 flex flex-wrap justify-between gap-3 border-t border-navy-line pb-8 pt-5 text-sm">
+          <div className="mt-11 flex flex-wrap items-center justify-between gap-x-3 border-t border-navy-line pb-6 pt-3 text-sm">
             <span>
               © {year} {site.legalName}
             </span>
