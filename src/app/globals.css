@@ -2,9 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Base element styles shared by every page */
 @layer base {
   html {
+    /* Titan One has one weight: never let the browser fake a bolder or slanted version */
+    font-synthesis: none;
     /* Keeps anchor targets from hiding under the fixed navbar */
     scroll-padding-top: 96px;
   }
@@ -17,19 +18,18 @@
   h1,
   h2,
   h3 {
-    @apply font-display;
-    line-height: 1.05;
+    @apply font-display font-normal;
+    line-height: 1.08;
     text-wrap: balance;
   }
 
   h2 {
-    @apply font-extrabold;
-    font-size: clamp(2rem, 4vw, 3.125rem);
-    letter-spacing: -0.5px;
+    font-size: clamp(2rem, 3.9vw, 3.125rem);
   }
 
   h3 {
-    @apply text-[22px] font-extrabold;
+    @apply text-[21px];
+    line-height: 1.2;
   }
 
   :focus-visible {
@@ -42,22 +42,38 @@
   }
 }
 
-/* Small reusable classes for patterns repeated across pages */
 @layer components {
-  /* Shared content width and side padding */
   .wrap {
     @apply mx-auto w-full max-w-site;
     padding-inline: max(4vw, 18px);
   }
 
-  /* Vertical rhythm for a page section */
   .band {
     padding-block: clamp(56px, 7vw, 104px);
   }
 
-  /* The handwritten accent word from the logo, e.g. "the Brooklyn way." */
-  .script {
-    @apply font-script font-normal tracking-normal text-brand-orange-text;
+  /* The brushy "Splash" voice of the logo, e.g. "the Brooklyn way." Use it rarely. */
+  .accent-word {
+    @apply font-accent font-normal not-italic tracking-normal text-brand-orange-text;
+    font-size: 1.1em;
+    line-height: 1;
+  }
+
+  .lead {
+    @apply max-w-[60ch] text-lg text-muted;
+  }
+
+  /* Faint soap-bubble texture for dark sections, so they are not flat blocks */
+  .bubbles {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1.5'%3E%3Ccircle cx='24' cy='30' r='10'/%3E%3Ccircle cx='46' cy='18' r='5'/%3E%3Ccircle cx='110' cy='52' r='14'/%3E%3Ccircle cx='136' cy='30' r='4'/%3E%3Ccircle cx='70' cy='104' r='7'/%3E%3Ccircle cx='30' cy='132' r='12'/%3E%3Ccircle cx='128' cy='130' r='9'/%3E%3C/svg%3E");
+  }
+
+  /* Swipe rows: still scrollable by touch, trackpad and keyboard, without a visible bar */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 
   .btn {
@@ -66,12 +82,39 @@
   .btn-primary {
     @apply bg-brand-orange text-ink hover:bg-brand-orange-hover;
   }
-  .btn-blue {
-    @apply bg-brand-blue text-white;
-  }
   /* Outline button; takes its color from the surrounding text */
   .btn-ghost {
     @apply border-current bg-transparent;
+  }
+  /* Secondary button on light backgrounds: outlined in navy, fills on hover */
+  .btn-outline {
+    @apply border-navy bg-transparent text-navy hover:bg-navy hover:text-white;
+  }
+}
+
+/* Scroll reveal (see src/lib/components/ui/reveal.tsx).
+   Quick and subtle: content starts partly visible so it never looks missing or disabled,
+   and only applies when JavaScript runs and motion is welcome. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0.4;
+    transform: translateY(12px);
+    transition:
+      opacity 0.3s ease-out,
+      transform 0.3s ease-out;
+  }
+  [data-reveal][data-revealed] {
+    opacity: 1;
+    transform: none;
+  }
+  /* The orange underline draws itself once its heading is revealed */
+  [data-reveal] .swoosh path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.6s 0.25s ease-out;
+  }
+  [data-reveal][data-revealed] .swoosh path {
+    stroke-dashoffset: 0;
   }
 }
 
@@ -80,9 +123,24 @@
   *,
   *::before,
   *::after {
+    animation-delay: 0s !important;
+    transition-delay: 0s !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Review ticker: two identical rows slide left by one row's width, then repeat seamlessly */
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
   }
 }

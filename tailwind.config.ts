@@ -6,22 +6,21 @@ const config: Config = {
     extend: {
       colors: {
         // Neutrals
-        canvas: "#F4F5F7", // page background
+        canvas: "#F2F6FB", // page background, a cool watery white
         surface: "#FFFFFF", // cards and alternate sections
-        sunk: "#ECEEF1", // pressed or inset areas
+        sunk: "#E6EDF6", // pressed or inset areas
         ink: "#10141A", // primary text
         muted: "#545B67", // secondary text
-        line: "#E1E4E9", // borders and dividers
+        line: "#DCE4EF", // borders and dividers
         error: "#B42318",
         // Brand colors, taken from the Brooklyn Splash logo
         brand: {
           blue: "#003CA6", // primary
           "blue-soft": "#EAF0FC",
-          orange: "#F57C14", // actions and accents
-          "orange-hover": "#FF8E2E",
-          "orange-text": "#BF5608", // orange that is readable on light backgrounds
-          "orange-light": "#FFA552", // orange that is readable on dark backgrounds
-          "orange-soft": "#FFF1E4",
+          orange: "#FC4E00", // sampled from the logo lettering; actions and accents
+          "orange-hover": "#FF6A24",
+          "orange-text": "#C43D00", // darker logo orange, readable on light backgrounds (5.2:1 on white)
+          "orange-light": "#FF7A3D", // lighter logo orange, readable on navy (6.5:1)
         },
         // Footer
         navy: {
@@ -32,9 +31,10 @@ const config: Config = {
       },
       fontFamily: {
         // The CSS variables are created by next/font in src/app/layout.tsx
-        display: ["var(--font-archivo)", "system-ui", "sans-serif"],
-        sans: ["var(--font-dm-sans)", "system-ui", "sans-serif"],
-        script: ["var(--font-yellowtail)", "cursive"],
+        display: ["var(--font-titan)", "system-ui", "sans-serif"],
+        sans: ["var(--font-nunito)", "system-ui", "sans-serif"],
+        // Accent words only (hero, a few headings)
+        accent: ["var(--font-kaushan)", "cursive"],
       },
       maxWidth: {
         site: "1240px",
@@ -42,6 +42,23 @@ const config: Config = {
       borderRadius: {
         card: "12px",
         btn: "10px",
+      },
+      // Homepage hero: the hose man rises in, then his spray line draws across
+      keyframes: {
+        rise: {
+          from: { opacity: "0", transform: "translateY(24px)" },
+        },
+        spray: {
+          to: { strokeDashoffset: "0" },
+        },
+        "fade-in": {
+          to: { opacity: "1" },
+        },
+      },
+      animation: {
+        rise: "rise 0.7s 0.2s ease-out both",
+        spray: "spray 1s 0.7s ease-out forwards",
+        "fade-in": "fade-in 0.5s 1.5s forwards",
       },
     },
   },
