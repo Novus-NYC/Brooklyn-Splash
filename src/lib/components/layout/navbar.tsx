@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react"
 import { ctas, navLinks, site } from "@/lib/data/site"
 import { MenuIcon } from "@/lib/components/ui/icons"
 
-const darkHeroRoutes = ["/", "/services", "/about"]
+const darkHeroRoutes = ["/", "/services", "/about", "/reviews"]
 
 export default function Navbar() {
   const pathname = usePathname()
