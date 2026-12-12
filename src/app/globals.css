@@ -2,11 +2,138 @@
 @tailwind components;
 @tailwind utilities;
 
-html, body {
-  padding: 0;
-  margin: 0;
+@layer base {
+  html {
+    /* Paytone One and Yellowtail have one weight each: never let the browser fake a bolder or slanted version */
+    font-synthesis: none;
+    /* Keeps anchor targets from hiding under the fixed navbar */
+    scroll-padding-top: 96px;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-base text-ink antialiased;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 3.9vw, 3.125rem);
+  }
+
+  h3 {
+    @apply text-[21px];
+    line-height: 1.2;
+  }
+
+  :focus-visible {
+    @apply rounded-md outline outline-[3px] outline-offset-[3px] outline-brand-orange;
+  }
+
+  /* Stops the page behind the mobile menu from scrolling */
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
 }
 
-* {
-  box-sizing: border-box;
+@layer components {
+  /* The one content container (CLAUDE.md: max-w-7xl with responsive gutters) */
+  .wrap {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Standard section spacing: 48px on phones, 80px from tablet up */
+  .band {
+    @apply py-12 md:py-20;
+  }
+
+  /* The brushy "Splash" voice of the logo, e.g. "the Brooklyn way." Use it rarely.
+     One color rule: orange on light backgrounds and photos, light blue (text-brand-sky) on navy. */
+  .accent-word {
+    @apply font-accent font-normal not-italic tracking-normal text-brand-orange-text;
+    font-size: 1.1em;
+    line-height: 1;
+  }
+
+  .lead {
+    @apply max-w-[60ch] text-lg text-muted;
+  }
+
+  /* Faint soap-bubble texture for dark sections, so they are not flat blocks */
+  .bubbles {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1.5'%3E%3Ccircle cx='24' cy='30' r='10'/%3E%3Ccircle cx='46' cy='18' r='5'/%3E%3Ccircle cx='110' cy='52' r='14'/%3E%3Ccircle cx='136' cy='30' r='4'/%3E%3Ccircle cx='70' cy='104' r='7'/%3E%3Ccircle cx='30' cy='132' r='12'/%3E%3Ccircle cx='128' cy='130' r='9'/%3E%3C/svg%3E");
+  }
+
+  /* Swipe rows: still scrollable by touch, trackpad and keyboard, without a visible bar */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-btn border-2 border-transparent px-5 py-3 text-base font-bold transition duration-200 hover:-translate-y-0.5;
+  }
+  .btn-primary {
+    @apply bg-brand-orange text-ink hover:bg-brand-orange-hover;
+  }
+  /* Outline button; takes its color from the surrounding text */
+  .btn-ghost {
+    @apply border-current bg-transparent;
+  }
+  /* Secondary button on light backgrounds: outlined in navy, fills on hover */
+  .btn-outline {
+    @apply border-navy bg-transparent text-navy hover:bg-navy hover:text-white;
+  }
+}
+
+/* Scroll reveal (see src/lib/components/ui/reveal.tsx).
+   Fires once a section is a little way into the screen, so the fade and rise are actually seen.
+   Only applies when JavaScript runs and motion is welcome: otherwise everything is simply visible. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.5s ease-out,
+      transform 0.5s ease-out;
+  }
+  [data-reveal][data-revealed] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Reduced motion: keep every final state, skip the movement */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-delay: 0s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Review ticker: two identical rows slide left by one row's width, then repeat seamlessly */
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
 }
