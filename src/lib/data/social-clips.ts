@@ -7,7 +7,6 @@ export type SocialClip = {
   end?: number
 }
 
-// TODO: swap in the original files from the owner (these TikTok downloads carry a watermark).
 export const socialClips: SocialClip[] = [
   {
     video: "/videos/clip-kia-foam.mp4",
