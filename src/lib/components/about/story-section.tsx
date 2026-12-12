@@ -13,10 +13,10 @@ const ownReview = quoteFrom("Ingrid M.", ownQuote)
 
 export default function StorySection() {
   return (
-    <section aria-labelledby="story-title" className="band pt-8 md:pt-12">
+    <section aria-labelledby="story-title" className="band bg-surface">
       <div className="wrap grid items-center gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
         <Reveal className="relative pb-16 pr-[16%]">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[20px]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
             <Image
               src="/images/review-liam-drying.jpg"
               alt="A crew member hand drying a gray Mazda SUV at the lot"
@@ -25,9 +25,9 @@ export default function StorySection() {
               className="object-cover"
             />
           </div>
-          <figure className="absolute bottom-0 right-0 w-[62%] -rotate-2 rounded-[16px] bg-brand-orange p-5 text-ink shadow-[0_14px_30px_rgba(13,27,61,0.2)] sm:p-6">
+          <figure className="absolute bottom-0 right-0 w-[62%] -rotate-2 rounded-2xl bg-navy p-5 text-white shadow-md sm:p-6">
             <blockquote className="font-display text-[clamp(19px,2vw,24px)] leading-tight">“{ownQuote}.”</blockquote>
-            <figcaption className="mt-2 text-sm font-bold">
+            <figcaption className="mt-2 text-sm font-bold text-navy-text">
               {ownReview.name}, {ownReview.source}
             </figcaption>
           </figure>

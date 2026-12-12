@@ -5,6 +5,8 @@ import { useState } from "react"
 import type { Review } from "@/lib/data/reviews"
 import ClipPlayer from "@/lib/components/ui/clip-player"
 import { Stars } from "@/lib/components/ui/icons"
+import { cardStyles } from "@/components/ui/card"
+import { cn } from "@/lib/utils"
 
 // Phones show this many until "Show all" is pressed, so the page isn't one endless stack
 const MOBILE_LIMIT = 5
@@ -12,7 +14,7 @@ const MOBILE_LIMIT = 5
 function ReviewCard({ review }: { review: Review }) {
   const photos = review.photos?.slice(0, 3) ?? []
   return (
-    <article className="overflow-hidden rounded-[20px] border border-line bg-surface">
+    <article className={cn(cardStyles(), "overflow-hidden")}>
       {review.video && review.videoPoster && (
         <div className="p-2 pb-0">
           <ClipPlayer video={review.video} poster={review.videoPoster} caption={`Video from ${review.name}’s review`} />
@@ -23,7 +25,7 @@ function ReviewCard({ review }: { review: Review }) {
           {photos.map((photo, i) => (
             <div
               key={photo.src}
-              className={`relative overflow-hidden rounded-[14px] ${
+              className={`relative overflow-hidden rounded-xl ${
                 i === 0 ? (photos.length > 1 ? "row-span-2 aspect-[4/5]" : "aspect-[4/3]") : ""
               }`}
             >
@@ -50,8 +52,8 @@ function ReviewCard({ review }: { review: Review }) {
           <b>{review.name}</b> <span className="text-muted">{review.source}</span>
         </p>
         {review.reply && (
-          <div className="mt-4 rounded-[14px] rounded-tl-sm bg-navy px-4 py-3 text-white">
-            <p className="text-xs font-bold uppercase tracking-[1.5px] text-brand-orange-light">Reply from the owner</p>
+          <div className="mt-4 rounded-xl rounded-tl-sm bg-navy px-4 py-3 text-white">
+            <p className="text-sm font-bold text-brand-sky">Reply from the owner</p>
             <p className="mt-1 font-bold">{review.reply}</p>
           </div>
         )}

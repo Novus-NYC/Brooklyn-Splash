@@ -7,7 +7,7 @@ const priceReview = quoteFrom("Boruch N.", priceQuote)
 
 export default function FaqSection() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="band pt-10 md:pt-14">
+    <section id="faq" aria-labelledby="faq-title" className="band bg-canvas">
       <div className="wrap grid items-start gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
         <Reveal>
           <h2 id="faq-title">Good to know</h2>

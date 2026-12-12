@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ctas, site } from "@/lib/data/site"
-import PageHero from "@/lib/components/layout/page-hero"
+import PageHero, { heroFrameClass } from "@/lib/components/layout/page-hero"
 import { palette } from "@/lib/theme"
 
 const stampText = `${site.name} · Black-owned · Brooklyn · `
@@ -35,7 +35,7 @@ export default function AboutHero() {
   return (
     <PageHero
       id="about-title"
-      tone="blue"
+      next="surface"
       eyebrow="About us"
       title={
         <>
@@ -50,7 +50,7 @@ export default function AboutHero() {
       }
       art={
         <div className="relative mx-auto w-full max-w-[460px] pb-10 pr-10 md:mr-0">
-          <div className="relative aspect-[16/11] rotate-2 overflow-hidden rounded-[20px] ring-[6px] ring-white shadow-[0_18px_40px_rgba(0,0,0,0.35)]">
+          <div className={`relative aspect-[16/11] rotate-2 ${heroFrameClass}`}>
             <Image
               src="/images/review-boruch-hand-wash.jpg"
               alt="Two crew members in blue hoodies hand washing a white car at the lot"
@@ -60,7 +60,7 @@ export default function AboutHero() {
               className="object-cover object-[30%_center]"
             />
           </div>
-          <Stamp className="absolute bottom-0 right-0 w-[clamp(112px,13vw,150px)] -rotate-12 drop-shadow-[0_10px_20px_rgba(0,0,0,0.35)]" />
+          <Stamp className="absolute bottom-0 right-0 w-[clamp(112px,13vw,150px)] -rotate-12 drop-shadow-md" />
         </div>
       }
     />

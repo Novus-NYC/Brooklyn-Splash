@@ -26,7 +26,7 @@ export default function ReviewsPage() {
     <>
       <ReviewsHero />
 
-      <section aria-labelledby="wall-title" className="band pt-6 md:pt-10">
+      <section aria-labelledby="wall-title" className="band bg-canvas">
         <div className="wrap">
           <Reveal className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
             <h2 id="wall-title">What customers wrote</h2>

@@ -2,14 +2,14 @@ import Image from "next/image"
 import Link from "next/link"
 import { startingPrice } from "@/lib/data/packages"
 import { ctas } from "@/lib/data/site"
-import PageHero from "@/lib/components/layout/page-hero"
+import PageHero, { heroFrameClass, heroStickerClass } from "@/lib/components/layout/page-hero"
 
-const frameClass = "absolute overflow-hidden rounded-[16px] ring-[5px] ring-white shadow-[0_16px_34px_rgba(0,0,0,0.35)]"
+const frameClass = `absolute ${heroFrameClass}`
 
 // Foam, then the finish: real photos from customer reviews
 function WashCollage() {
   return (
-    <div className="relative mx-auto aspect-[10/9] w-full max-w-[520px] md:mr-0">
+    <div className="relative mx-auto aspect-[10/9] w-full max-w-[320px] sm:max-w-[520px] md:mr-0">
       <div className={`${frameClass} left-0 top-[8%] w-[74%] -rotate-2`}>
         <div className="relative aspect-[16/10]">
           <Image
@@ -44,12 +44,9 @@ function WashCollage() {
           />
         </div>
       </div>
-      {/* Orange like a button, so it works as one */}
-      <a
-        href="#packages"
-        className="absolute bottom-[6%] left-[2%] -rotate-6 rounded-[16px] bg-brand-orange px-5 py-3 text-ink shadow-[0_12px_28px_rgba(0,0,0,0.35)] transition hover:-rotate-3 hover:bg-brand-orange-hover"
-      >
-        <span className="block text-xs font-extrabold uppercase tracking-[1.5px]">Washes from</span>
+      {/* A sticker that jumps to the packages */}
+      <a href="#packages" className={`absolute bottom-[6%] left-[2%] -rotate-6 px-5 py-3 hover:-rotate-3 ${heroStickerClass}`}>
+        <span className="block text-sm font-bold text-muted">Washes from</span>
         <span className="block font-display text-[clamp(32px,3.4vw,44px)] leading-none">${startingPrice}+</span>
       </a>
     </div>

@@ -2,6 +2,8 @@ import Image from "next/image"
 import { addOns } from "@/lib/data/packages"
 import { quoteFrom } from "@/lib/data/reviews"
 import Reveal from "@/lib/components/ui/reveal"
+import { cardStyles } from "@/components/ui/card"
+import { cn } from "@/lib/utils"
 
 const steamQuote = "he shampooed the interior and it looks brand new"
 const steamReview = quoteFrom("Maeve K.", steamQuote)
@@ -21,14 +23,14 @@ export default function AddOnsSection() {
                 <span aria-hidden="true" className="flex-1 translate-y-[-4px] border-b-2 border-dotted border-line" />
                 <span className="font-display text-[22px] text-navy">
                   ${addOn.price}
-                  <span className="text-brand-orange-text">+</span>
+                  <span className="text-muted">+</span>
                 </span>
               </li>
             ))}
           </ul>
         </Reveal>
 
-        <Reveal delay={60} className="overflow-hidden rounded-[20px] bg-navy text-white">
+        <Reveal delay={60} className={cn(cardStyles({ tone: "navy" }), "overflow-hidden")}>
           {steamPhoto && (
             <div className="relative aspect-[16/10]">
               <Image
@@ -42,13 +44,13 @@ export default function AddOnsSection() {
             </div>
           )}
           <div className="bubbles p-7 md:p-9">
-            <p className="text-xs font-bold uppercase tracking-[2px] text-brand-orange-light">In the Ultimate Splash</p>
+            <p className="text-sm font-bold uppercase tracking-[2px] text-brand-sky">In the Ultimate Splash</p>
             <h3 className="mt-2 text-[clamp(26px,2.8vw,34px)]">Steam detailing</h3>
             <p className="mt-3 text-white/85">
               High-heat vapor lifts grime from seats, carpets, vents and leather, using far less water than a regular
               wash. Then the interior is shampooed, conditioned and fogged.
             </p>
-            <figure className="mt-6 border-l-[3px] border-brand-orange pl-4">
+            <figure className="mt-6 border-l-[3px] border-brand-sky pl-4">
               <blockquote className="text-lg font-bold leading-snug">“…{steamQuote}.”</blockquote>
               <figcaption className="mt-1 text-sm text-navy-text">
                 {steamReview.name}, {steamReview.source} review

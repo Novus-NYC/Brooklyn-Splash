@@ -6,7 +6,6 @@ import FaqSection from "@/lib/components/services/faq-section"
 import MobileSection from "@/lib/components/services/mobile-section"
 import ServicesHero from "@/lib/components/services/services-hero"
 import Reveal from "@/lib/components/ui/reveal"
-import Swoosh from "@/lib/components/ui/swoosh"
 import { startingPrice } from "@/lib/data/packages"
 import { site } from "@/lib/data/site"
 
@@ -21,7 +20,7 @@ export default function ServicesPage() {
     <>
       <ServicesHero />
 
-      <section id="packages" aria-labelledby="packages-title" className="band pt-6 md:pt-10">
+      <section id="packages" aria-labelledby="packages-title" className="band bg-canvas">
         <div className="wrap">
           <Reveal>
             <PriceBoard
@@ -29,7 +28,7 @@ export default function ServicesPage() {
               heading={
                 <div>
                   <h2 id="packages-title">
-                    Wash <Swoosh>packages</Swoosh>
+                    Wash packages
                   </h2>
                   <p className="lead mt-3">Pick a size to see its starting price. Every package is washed and dried by hand.</p>
                 </div>
