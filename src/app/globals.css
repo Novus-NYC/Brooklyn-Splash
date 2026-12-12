@@ -4,7 +4,7 @@
 
 @layer base {
   html {
-    /* Titan One has one weight: never let the browser fake a bolder or slanted version */
+    /* Paytone One and Yellowtail have one weight each: never let the browser fake a bolder or slanted version */
     font-synthesis: none;
     /* Keeps anchor targets from hiding under the fixed navbar */
     scroll-padding-top: 96px;
@@ -43,16 +43,18 @@
 }
 
 @layer components {
+  /* The one content container (CLAUDE.md: max-w-7xl with responsive gutters) */
   .wrap {
-    @apply mx-auto w-full max-w-site;
-    padding-inline: max(4vw, 18px);
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
+  /* Standard section spacing: 48px on phones, 80px from tablet up */
   .band {
-    padding-block: clamp(56px, 7vw, 104px);
+    @apply py-12 md:py-20;
   }
 
-  /* The brushy "Splash" voice of the logo, e.g. "the Brooklyn way." Use it rarely. */
+  /* The brushy "Splash" voice of the logo, e.g. "the Brooklyn way." Use it rarely.
+     One color rule: orange on light backgrounds and photos, light blue (text-brand-sky) on navy. */
   .accent-word {
     @apply font-accent font-normal not-italic tracking-normal text-brand-orange-text;
     font-size: 1.1em;
@@ -98,15 +100,15 @@
 }
 
 /* Scroll reveal (see src/lib/components/ui/reveal.tsx).
-   Quick and subtle: content starts partly visible so it never looks missing or disabled,
-   and only applies when JavaScript runs and motion is welcome. */
+   Fires once a section is a little way into the screen, so the fade and rise are actually seen.
+   Only applies when JavaScript runs and motion is welcome: otherwise everything is simply visible. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   [data-reveal] {
-    opacity: 0.4;
-    transform: translateY(12px);
+    opacity: 0;
+    transform: translateY(20px);
     transition:
-      opacity 0.3s ease-out,
-      transform 0.3s ease-out;
+      opacity 0.5s ease-out,
+      transform 0.5s ease-out;
   }
   [data-reveal][data-revealed] {
     opacity: 1;

@@ -1,43 +1,40 @@
 import type { Config } from "tailwindcss"
+import { palette } from "./src/lib/theme"
 
 const config: Config = {
   content: ["./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
+      // Values live in src/lib/theme.ts so SVG components can share them
       colors: {
-        // Neutrals
-        canvas: "#F2F6FB", // page background, a cool watery white
-        surface: "#FFFFFF", // cards and alternate sections
-        sunk: "#E6EDF6", // pressed or inset areas
-        ink: "#10141A", // primary text
-        muted: "#545B67", // secondary text
-        line: "#DCE4EF", // borders and dividers
-        error: "#B42318",
-        // Brand colors, taken from the Brooklyn Splash logo
+        canvas: palette.canvas,
+        surface: palette.surface,
+        sunk: palette.sunk,
+        ink: palette.ink,
+        muted: palette.muted,
+        line: palette.line,
+        error: palette.error,
         brand: {
-          blue: "#003CA6", // primary
-          "blue-soft": "#EAF0FC",
-          orange: "#FC4E00", // sampled from the logo lettering; actions and accents
-          "orange-hover": "#FF6A24",
-          "orange-text": "#C43D00", // darker logo orange, readable on light backgrounds (5.2:1 on white)
-          "orange-light": "#FF7A3D", // lighter logo orange, readable on navy (6.5:1)
+          blue: palette.blue,
+          "blue-soft": palette.blueSoft,
+          orange: palette.orange,
+          "orange-hover": palette.orangeHover,
+          "orange-text": palette.orangeText,
+          "orange-light": palette.orangeLight,
+          sky: palette.sky,
         },
-        // Footer
         navy: {
-          DEFAULT: "#0D1B3D",
-          line: "#22325C",
-          text: "#BCC6DA",
+          DEFAULT: palette.navy,
+          line: palette.navyLine,
+          text: palette.navyText,
         },
       },
       fontFamily: {
         // The CSS variables are created by next/font in src/app/layout.tsx
-        display: ["var(--font-titan)", "system-ui", "sans-serif"],
-        sans: ["var(--font-nunito)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        sans: ["var(--font-body)", "system-ui", "sans-serif"],
         // Accent words only (hero, a few headings)
-        accent: ["var(--font-kaushan)", "cursive"],
-      },
-      maxWidth: {
-        site: "1240px",
+        accent: ["var(--font-script)", "cursive"],
       },
       borderRadius: {
         card: "12px",
