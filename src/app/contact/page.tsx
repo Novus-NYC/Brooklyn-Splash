@@ -27,7 +27,6 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       <PageHero
         id="contact-title"
         next="surface"
-        eyebrow="Contact & booking"
         title={
           <>
             Come get <span className="accent-word inline-block text-brand-orange-light">splash!</span>

@@ -36,7 +36,6 @@ export default function AboutHero() {
     <PageHero
       id="about-title"
       next="surface"
-      eyebrow="About us"
       title={
         <>
           Brooklyn-owned, <span className="accent-word inline-block text-brand-orange-light">hands on.</span>

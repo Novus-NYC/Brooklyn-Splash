@@ -14,7 +14,6 @@ export default function ReviewsHero() {
   return (
     <PageHero
       id="reviews-title"
-      eyebrow="Reviews"
       title={
         <>
           Brooklyn <span className="accent-word inline-block text-brand-orange-light">says it best.</span>

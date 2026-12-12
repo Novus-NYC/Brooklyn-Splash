@@ -5,7 +5,6 @@ import { palette } from "@/lib/theme"
 
 type PageHeroProps = {
   id: string
-  eyebrow: string
   title: React.ReactNode
   lead: React.ReactNode
   actions?: React.ReactNode
@@ -20,18 +19,14 @@ export const heroFrameClass = "overflow-hidden rounded-2xl ring-[5px] ring-white
 export const heroStickerClass = "rounded-2xl bg-white text-navy shadow-md transition hover:bg-brand-blue-soft"
 
 // Shared hero for every page except the homepage: same navy structure, its own art.
-export default function PageHero({ id, eyebrow, title, lead, actions, art, next = "canvas" }: PageHeroProps) {
+export default function PageHero({ id, title, lead, actions, art, next = "canvas" }: PageHeroProps) {
   return (
     <section aria-labelledby={id} className="bubbles relative overflow-hidden bg-navy text-white">
       <div className="wrap grid items-center gap-x-14 gap-y-8 pb-2 pt-28 md:gap-y-12 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:pt-36">
         <div>
-          <p className="flex items-center gap-3 text-sm font-bold uppercase tracking-[2.5px] text-brand-sky">
-            <span aria-hidden="true" className="h-[3px] w-9 rounded-full bg-brand-sky" />
-            {eyebrow}
-          </p>
           <h1
             id={id}
-            className="mt-4 text-[clamp(42px,5.4vw,76px)] leading-[1.02] [text-shadow:3px_3px_0_rgba(0,0,0,0.3)]"
+            className="text-[clamp(42px,5.4vw,76px)] leading-[1.02] [text-shadow:3px_3px_0_rgba(0,0,0,0.3)]"
           >
             {title}
           </h1>
