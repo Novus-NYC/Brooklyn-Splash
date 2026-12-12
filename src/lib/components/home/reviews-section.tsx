@@ -5,6 +5,8 @@ import ReviewStories, { type ReviewStory } from "@/lib/components/reviews/review
 import ReviewTicker, { type TickerQuote } from "@/lib/components/reviews/review-ticker"
 import { ArrowIcon, Stars } from "@/lib/components/ui/icons"
 import Reveal from "@/lib/components/ui/reveal"
+import { cardStyles } from "@/components/ui/card"
+import { cn } from "@/lib/utils"
 
 function story(name: string, car: string, quote: string, photo: number, thumb: number): ReviewStory {
   const review = quoteFrom(name, quote)
@@ -37,14 +39,14 @@ const moreReviews = ["Bri D.", "Hadia D.", "Foyez A."].map(getReview)
 
 export default function ReviewsSection() {
   return (
-    <section aria-labelledby="reviews-title" className="band overflow-hidden">
+    <section aria-labelledby="reviews-title" className="band border-y border-line bg-canvas">
       <div className="wrap flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
         <Reveal>
           <h2 id="reviews-title">Their cars, their words</h2>
         </Reveal>
         <Reveal delay={60}>
           <a href={site.maps.place} target="_blank" rel="noreferrer" className="group flex items-center gap-4 rounded-card py-1">
-            <span className="font-display text-[clamp(64px,7vw,96px)] leading-none text-brand-orange-text">
+            <span className="font-display text-[clamp(64px,7vw,96px)] leading-none text-ink">
               {site.rating.score}
             </span>
             <span className="leading-tight">
@@ -61,16 +63,16 @@ export default function ReviewsSection() {
         <ReviewTicker quotes={tickerQuotes} />
       </div>
 
-      <div className="wrap mt-16">
+      <div className="wrap mt-10 md:mt-12">
         <Reveal>
           <ReviewStories stories={stories} />
         </Reveal>
 
-        <ul className="mt-8 grid gap-5 md:grid-cols-3">
+        <ul className="mt-8 grid gap-6 md:grid-cols-3">
           {moreReviews.map((review, i) => (
             // Phones show one, the Reviews page has the rest
             <li key={review.name} className={i > 0 ? "max-md:hidden" : undefined}>
-              <Reveal delay={i * 60} className="flex h-full flex-col rounded-[20px] border border-line bg-surface p-6">
+              <Reveal delay={i * 60} className={cn(cardStyles(), "flex h-full flex-col p-6")}>
                 <Stars />
                 <blockquote className="mt-3 flex-1">“{review.text}”</blockquote>
                 <p className="mt-4 text-sm">

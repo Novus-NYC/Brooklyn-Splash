@@ -21,7 +21,7 @@ export default function SocialsSection() {
         <Reveal className="md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:items-end md:max-lg:gap-x-10">
           <div>
             <h2 id="social-title">
-              Watch the <span className="accent-word text-brand-orange-light">wash</span>
+              Watch the <span className="accent-word text-brand-sky">wash</span>
             </h2>
             <p className="mt-4 max-w-[36ch] text-lg text-white/80">
               Real washes from the lot, straight from our socials. Tap a video to play it.
@@ -39,14 +39,14 @@ export default function SocialsSection() {
                     rel="noreferrer"
                     className="group flex min-h-16 items-center gap-4 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
-                    <span className="grid size-11 flex-none place-items-center rounded-full bg-white/10 transition-colors group-hover:bg-brand-orange group-hover:text-ink">
+                    <span className="grid size-11 flex-none place-items-center rounded-full bg-white/10 transition-colors group-hover:bg-white group-hover:text-navy">
                       <Icon />
                     </span>
                     <span className="min-w-0 flex-1 leading-tight">
                       <b className="block">{social.name}</b>
                       <span className="block truncate text-[15px] text-white/70">{social.handle}</span>
                     </span>
-                    <ArrowIcon className="text-xl text-brand-orange-light" />
+                    <ArrowIcon className="text-xl text-white/60 transition-colors group-hover:text-white" />
                   </a>
                 </li>
               )
@@ -54,14 +54,14 @@ export default function SocialsSection() {
           </ul>
         </Reveal>
 
-        <ul className="no-scrollbar -mx-[max(4vw,18px)] flex snap-x snap-mandatory scroll-px-[max(4vw,18px)] gap-4 overflow-x-auto px-[max(4vw,18px)] pb-2 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-16">
+        <ul className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-16">
           {socialClips.map((clip, i) => (
             <li
               key={clip.video}
               className={`w-[46vw] max-w-[210px] flex-none snap-start lg:w-auto lg:max-w-none lg:transition-transform lg:duration-300 lg:hover:rotate-0 ${tilts[i % tilts.length]}`}
             >
               <Reveal delay={i * 80}>
-                <div className="relative rounded-[24px] bg-ink p-1.5 shadow-[0_20px_40px_rgba(0,0,0,0.4)] ring-1 ring-white/20">
+                <div className="relative rounded-[24px] bg-ink p-1.5 shadow-sm ring-1 ring-white/20">
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute left-1/2 top-3 z-10 h-1.5 w-10 -translate-x-1/2 rounded-full bg-ink/80"

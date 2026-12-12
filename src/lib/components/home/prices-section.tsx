@@ -2,18 +2,17 @@ import Link from "next/link"
 import PriceBoard from "@/lib/components/pricing/price-board"
 import { ArrowIcon } from "@/lib/components/ui/icons"
 import Reveal from "@/lib/components/ui/reveal"
-import Swoosh from "@/lib/components/ui/swoosh"
 
 export default function PricesSection() {
   return (
-    <section aria-labelledby="packages-title" className="band pt-10 md:pt-16">
+    <section aria-labelledby="packages-title" className="band bg-surface">
       <div className="wrap">
         <Reveal>
           <PriceBoard
             heading={
               <div>
                 <h2 id="packages-title">
-                  Pick your <Swoosh>splash</Swoosh>
+                  Pick your splash
                 </h2>
                 <p className="lead mt-3">Three hand wash packages, priced by the size of your vehicle.</p>
               </div>

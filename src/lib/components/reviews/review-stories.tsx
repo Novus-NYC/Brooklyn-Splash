@@ -46,7 +46,7 @@ export default function ReviewStories({ stories }: { stories: ReviewStory[] }) {
               aria-controls="story-panel"
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
-              className={`flex items-center gap-4 rounded-card border-2 p-3 text-left transition-colors max-lg:flex-col max-lg:items-start max-lg:gap-2 max-lg:p-2 max-md:w-[30%] max-md:shrink-0 max-md:snap-start ${
+              className={`flex items-center gap-4 rounded-xl border-2 p-3 text-left transition-colors max-lg:flex-col max-lg:items-start max-lg:gap-2 max-lg:p-2 max-md:w-[30%] max-md:shrink-0 max-md:snap-start ${
                 selected ? "border-navy bg-navy text-white" : "border-line bg-surface hover:border-navy"
               }`}
             >
@@ -73,7 +73,7 @@ export default function ReviewStories({ stories }: { stories: ReviewStory[] }) {
         role="tabpanel"
         id="story-panel"
         aria-labelledby={`story-tab-${active}`}
-        className="relative flex min-h-[440px] flex-col justify-end overflow-hidden rounded-[20px] bg-navy text-white lg:min-h-[500px]"
+        className="relative flex min-h-[440px] flex-col justify-end overflow-hidden rounded-2xl bg-navy text-white lg:min-h-[500px]"
       >
         <Image
           key={story.photo.src}
