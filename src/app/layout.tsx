@@ -1,29 +1,32 @@
 import type { Metadata } from "next"
-import { Kaushan_Script, Nunito, Titan_One } from "next/font/google"
+import { DM_Sans, Paytone_One, Yellowtail } from "next/font/google"
 import "./globals.css"
 import Footer from "@/lib/components/layout/footer"
 import Navbar from "@/lib/components/layout/navbar"
 import { site, siteUrl, socials } from "@/lib/data/site"
+import { cn } from "@/lib/utils"
 
-const titanOne = Titan_One({
+// Headings: chunky sign-painter lettering, sturdier than the logo's own
+const display = Paytone_One({
   subsets: ["latin"],
   weight: "400",
-  variable: "--font-titan",
+  variable: "--font-display",
   display: "swap",
 })
 
-const nunito = Nunito({
+// Body and interface text (variable font, every weight available)
+const body = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
   style: ["normal", "italic"],
-  variable: "--font-nunito",
+  variable: "--font-body",
   display: "swap",
 })
 
-const kaushan = Kaushan_Script({
+// Accent words only, the hand-painted "Splash" voice of the logo
+const script = Yellowtail({
   subsets: ["latin"],
   weight: "400",
-  variable: "--font-kaushan",
+  variable: "--font-script",
   display: "swap",
 })
 
@@ -70,7 +73,7 @@ const businessData = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${titanOne.variable} ${nunito.variable} ${kaushan.variable}`}>
+    <html lang="en" className={cn(display.variable, body.variable, script.variable)}>
       <body className="flex min-h-screen flex-col">
         <script
           type="application/ld+json"
