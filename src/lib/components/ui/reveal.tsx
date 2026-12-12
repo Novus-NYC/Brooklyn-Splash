@@ -25,7 +25,8 @@ export default function Reveal({ children, className, delay = 0 }: RevealProps) 
           observer.disconnect()
         }
       },
-      { rootMargin: "0px 0px 10% 0px" },
+      // Waits until the element is 10% inside the screen
+      { rootMargin: "0px 0px -10% 0px" },
     )
     observer.observe(element)
     return () => observer.disconnect()

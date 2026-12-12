@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ctas, site } from "@/lib/data/site"
 import PageHero from "@/lib/components/layout/page-hero"
+import { palette } from "@/lib/theme"
 
 const stampText = `${site.name} · Black-owned · Brooklyn · `
 
@@ -12,18 +13,18 @@ function Stamp({ className = "" }: { className?: string }) {
       <defs>
         <path id="stamp-ring" d="M100 100m-72 0a72 72 0 1 1 144 0a72 72 0 1 1-144 0" />
       </defs>
-      <circle cx="100" cy="100" r="98" fill="#FC4E00" />
-      <circle cx="100" cy="100" r="88" fill="none" stroke="#10141A" strokeWidth="2" />
-      <circle cx="100" cy="100" r="54" fill="none" stroke="#10141A" strokeWidth="2" />
-      <text fill="#10141A" fontSize="14" fontWeight="800" className="font-sans uppercase">
+      <circle cx="100" cy="100" r="98" fill={palette.orange} />
+      <circle cx="100" cy="100" r="88" fill="none" stroke={palette.navy} strokeWidth="2" />
+      <circle cx="100" cy="100" r="54" fill="none" stroke={palette.navy} strokeWidth="2" />
+      <text fill={palette.navy} fontSize="14" fontWeight="800" className="font-sans uppercase">
         <textPath href="#stamp-ring" textLength="446" lengthAdjust="spacing">
           {stampText}
         </textPath>
       </text>
-      <text x="100" y="94" textAnchor="middle" fill="#10141A" fontSize="16" fontWeight="800" className="font-sans uppercase" letterSpacing="2">
+      <text x="100" y="94" textAnchor="middle" fill={palette.navy} fontSize="16" fontWeight="800" className="font-sans uppercase" letterSpacing="2">
         Since
       </text>
-      <text x="100" y="128" textAnchor="middle" fill="#10141A" fontSize="38" className="font-display">
+      <text x="100" y="128" textAnchor="middle" fill={palette.navy} fontSize="38" className="font-display">
         {site.opened.year}
       </text>
     </svg>

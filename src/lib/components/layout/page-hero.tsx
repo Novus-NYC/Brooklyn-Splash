@@ -1,6 +1,7 @@
 import { site } from "@/lib/data/site"
 import { Stars } from "@/lib/components/ui/icons"
 import Splash, { wideSplashHeight } from "@/lib/components/ui/splash"
+import { palette } from "@/lib/theme"
 
 type PageHeroProps = {
   id: string
@@ -16,8 +17,8 @@ type PageHeroProps = {
 }
 
 const tones = {
-  navy: { section: "bg-navy", back: "#003CA6" },
-  blue: { section: "bg-brand-blue", back: "#0D1B3D" },
+  navy: { section: "bg-navy", back: palette.blue },
+  blue: { section: "bg-brand-blue", back: palette.navy },
 }
 
 // Shared hero for every page except the homepage: same structure, its own art and tone.
@@ -56,13 +57,12 @@ export default function PageHero({ id, eyebrow, title, lead, actions, art, tone 
       </div>
 
       <Splash
-        variant="wide"
         index={0}
         back={colors.back}
         backOpacity={0.55}
-        edge="#FC4E00"
-        front={next === "canvas" ? "#F2F6FB" : "#FFFFFF"}
-        accent="#FFFFFF"
+        edge={palette.orange}
+        front={next === "canvas" ? palette.canvas : palette.surface}
+        accent={palette.surface}
         className={`-mb-px ${wideSplashHeight}`}
       />
     </section>

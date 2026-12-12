@@ -47,7 +47,7 @@ export default function ClipPlayer({ video, poster, caption, end }: ClipPlayerPr
       >
         <span
           aria-hidden="true"
-          className={`grid size-14 place-items-center rounded-full bg-brand-orange text-ink shadow-[0_4px_14px_rgba(0,0,0,0.35)] transition-opacity duration-300 group-hover:bg-brand-orange-hover ${
+          className={`grid size-14 place-items-center rounded-full bg-white text-navy shadow-md transition-opacity duration-300 group-hover:bg-brand-blue-soft ${
             playing ? "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" : ""
           }`}
         >

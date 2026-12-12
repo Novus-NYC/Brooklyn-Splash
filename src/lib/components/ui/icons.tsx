@@ -72,9 +72,18 @@ export function Stars({ className = "", label = "5 stars" }: StarsProps) {
 // Nudges right when its link or button (with the "group" class) is hovered
 export function ArrowIcon({ className = "" }: IconProps) {
   return (
-    <span aria-hidden="true" className={`inline-block transition-transform duration-200 group-hover:translate-x-1 ${className}`}>
-      →
-    </span>
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`inline-block size-[1.1em] shrink-0 align-[-0.15em] transition-transform duration-200 group-hover:translate-x-1 ${className}`}
+    >
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
   )
 }
 
@@ -123,6 +132,16 @@ export function VanIcon(props: IconProps) {
       <path d="M9 16.5h6" />
       <circle cx="6.5" cy="17" r="2" />
       <circle cx="17" cy="17" r="2" />
+    </LineIcon>
+  )
+}
+
+export function GiftIcon(props: IconProps) {
+  return (
+    <LineIcon {...props}>
+      <rect x="3.5" y="8" width="17" height="4" rx="1" />
+      <path d="M5 12v7.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V12M12 8v12.5" />
+      <path d="M12 8S10.5 3.5 8 4.2C6.2 4.7 6.6 8 12 8Zm0 0s1.5-4.5 4-3.8c1.8.5 1.4 3.8-4 3.8Z" />
     </LineIcon>
   )
 }

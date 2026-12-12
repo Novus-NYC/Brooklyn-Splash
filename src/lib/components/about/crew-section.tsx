@@ -2,6 +2,7 @@ import Image from "next/image"
 import { quoteFrom } from "@/lib/data/reviews"
 import Reveal from "@/lib/components/ui/reveal"
 import Splash, { wideSplashHeight } from "@/lib/components/ui/splash"
+import { palette } from "@/lib/theme"
 
 // TODO: confirm Leo's role with the owner, and ask for portraits of John and Leo.
 const crew = [
@@ -13,12 +14,11 @@ export default function CrewSection() {
   return (
     <section aria-labelledby="crew-title" className="bubbles bg-navy text-white">
       <Splash
-        variant="wide"
         index={0}
         flip
-        back="#22325C"
-        front="#F2F6FB"
-        accent="#22325C"
+        back={palette.navyLine}
+        front={palette.canvas}
+        accent={palette.navyLine}
         className={`-mt-px ${wideSplashHeight}`}
       />
       <div className="wrap grid items-center gap-x-16 gap-y-10 py-8 md:py-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
@@ -62,7 +62,7 @@ export default function CrewSection() {
           </ul>
         </div>
       </div>
-      <Splash variant="wide" index={1} back="#22325C" front="#F2F6FB" accent="#DCE9FB" className={`-mb-px ${wideSplashHeight}`} />
+      <Splash index={1} back={palette.navyLine} front={palette.canvas} accent="#DCE9FB" className={`-mb-px ${wideSplashHeight}`} />
     </section>
   )
 }

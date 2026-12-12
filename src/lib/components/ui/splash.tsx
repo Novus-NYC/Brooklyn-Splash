@@ -19,25 +19,6 @@ type SplashShape = {
   flippedBursts?: Burst[]
 }
 
-// viewBox 0 0 400 110, one per package
-const cardShapes: SplashShape[] = [
-  {
-    back: "M0 110V84C50 74 96 92 150 84S250 70 300 80 370 94 400 86V110Z",
-    front: "M0 110V96C60 88 120 104 190 96S320 86 400 98V110Z",
-    bursts: [[300, 80, 16, 22, 2]],
-  },
-  {
-    back: "M0 110V58C40 42 80 70 126 60S196 26 236 38 318 74 400 54V110Z",
-    front: "M0 110V82C48 94 104 68 160 76S268 98 324 80 380 70 400 76V110Z",
-    bursts: [[300, 55, 18, 22, 0], [111, 60, 13, 12, 2]],
-  },
-  {
-    back: "M0 110V46C54 62 100 22 150 32S230 62 282 40 362 14 400 28V110Z",
-    front: "M0 110V74C40 62 92 86 150 78S250 52 300 68 370 90 400 76V110Z",
-    bursts: [[90, 44, 20, -10, 1], [232, 44, 12, 10, 2], [356, 20, 17, 20, 0]],
-  },
-]
-
 // Drawn in 0 0 1440 130, shown with 40 units of headroom for the droplets
 const wideShapes: SplashShape[] = [
   {
@@ -117,19 +98,19 @@ function BurstDrops({ burst: [x, y, k, lean, pattern], fill }: { burst: Burst; f
 }
 
 type SplashProps = SplashColors & {
-  variant: "card" | "wide"
   index?: number
   // Upside down, for the top edge of a section
   flip?: boolean
+  // Keep only the first few splash bursts, for a calmer edge
+  maxBursts?: number
   className?: string
 }
 
-export default function Splash({ variant, index = 0, flip = false, className = "", ...colors }: SplashProps) {
-  if (variant === "card") return <CardSplash index={index} className={className} {...colors} />
-
+// The site's wave: the bottom edge of every hero
+export default function Splash({ index = 0, flip = false, maxBursts, className = "", ...colors }: SplashProps) {
   const { back, front, accent, edge, backOpacity = 1 } = colors
   const s = wideShapes[index % wideShapes.length]
-  const drops = (flip ? (s.flippedBursts ?? s.bursts) : s.bursts).map((burst) => (
+  const drops = (flip ? (s.flippedBursts ?? s.bursts) : s.bursts).slice(0, maxBursts).map((burst) => (
     // Flipped back around its base so the drops still point up
     <g key={burst.join()} transform={flip ? `translate(0 ${2 * burst[1]}) scale(1 -1)` : undefined}>
       <BurstDrops burst={burst} fill={accent} />
@@ -148,37 +129,6 @@ export default function Splash({ variant, index = 0, flip = false, className = "
       <path d={s.front} fill={front} />
       {flip && drops}
     </svg>
-  )
-}
-
-// The water stretches to fit the card, but each burst is a separate fixed-size SVG so droplets
-// never distort
-const CARD_HEIGHT = 110
-
-function CardSplash({ index, back, front, accent, className }: SplashColors & { index: number; className: string }) {
-  const s = cardShapes[index % cardShapes.length]
-  return (
-    <div aria-hidden="true" className={`pointer-events-none ${className}`} style={{ height: CARD_HEIGHT }}>
-      <svg viewBox="0 0 400 110" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-        <path d={s.back} fill={back} />
-        <path d={s.front} fill={front} />
-      </svg>
-      {s.bursts.map((burst) => {
-        const [x, y, k] = burst
-        return (
-          <svg
-            key={burst.join()}
-            viewBox={`${-2 * k} ${-2 * k} ${4 * k} ${2 * k}`}
-            width={4 * k}
-            height={2 * k}
-            className="absolute -translate-x-1/2 -translate-y-full overflow-visible"
-            style={{ left: `${(x / 400) * 100}%`, top: `${(y / 110) * 100}%` }}
-          >
-            <BurstDrops burst={[0, 0, k, burst[3], burst[4]]} fill={accent} />
-          </svg>
-        )
-      })}
-    </div>
   )
 }
 

@@ -3,7 +3,7 @@ import Link from "next/link"
 import { navLinks, site, socials } from "@/lib/data/site"
 import { socialIcons } from "@/lib/components/ui/icons"
 import { SkylineSilhouette } from "@/lib/components/ui/illustrations"
-import Splash, { wideSplashHeight } from "@/lib/components/ui/splash"
+import { palette } from "@/lib/theme"
 
 const footerLinks = navLinks.filter((link) => link.href !== "/")
 
@@ -12,17 +12,10 @@ export default function Footer() {
 
   return (
     <footer className="text-navy-text">
-      {/* Keep the padding under a fifth of the splash height so the splash covers the skyline's base.
+      {/* The skyline rises straight out of the navy footer, no wave.
           The sky turns blue under a closing CTA band, see .footer-sky in globals.css */}
-      <div aria-hidden="true" className="footer-sky relative bg-surface pb-[clamp(11px,1.6vw,32px)]">
-        <SkylineSilhouette fill="#1E3F86" className="block h-[clamp(120px,14vw,230px)] w-full" />
-        <Splash
-          variant="wide"
-          back="#003CA6"
-          front="#0D1B3D"
-          accent="#FF7A3D"
-          className={`absolute inset-x-0 -bottom-px ${wideSplashHeight}`}
-        />
+      <div aria-hidden="true" className="footer-sky bg-surface">
+        <SkylineSilhouette fill={palette.navy} backOpacity={0.12} className="-mb-px block h-[clamp(120px,14vw,230px)] w-full" />
       </div>
 
       <div className="bubbles bg-navy">
@@ -31,7 +24,7 @@ export default function Footer() {
             <div>
               <Image {...site.logo} alt={site.name} className="h-24 w-auto" />
               <p className="mt-3 font-accent text-xl text-white">{site.tagline}</p>
-              <p className="mt-2 text-sm font-bold text-brand-orange-light">{site.highlights.join(" · ")}</p>
+              <p className="mt-2 text-sm font-bold text-brand-sky">{site.highlights.join(" · ")}</p>
             </div>
 
             <nav aria-label="Footer">
@@ -77,7 +70,7 @@ export default function Footer() {
                         rel="noreferrer"
                         className="group inline-flex min-h-11 items-center gap-3 hover:text-white"
                       >
-                        <span className="grid size-9 place-items-center rounded-full bg-white/10 text-white transition-colors group-hover:bg-brand-orange group-hover:text-ink">
+                        <span className="grid size-9 place-items-center rounded-full bg-white/10 text-white transition-colors group-hover:bg-white group-hover:text-navy">
                           <Icon />
                         </span>
                         {social.name}

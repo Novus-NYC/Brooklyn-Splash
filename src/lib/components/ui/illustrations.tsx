@@ -1,12 +1,27 @@
 import { site } from "@/lib/data/site"
+import { palette } from "@/lib/theme"
 
-const BLUE = "#003CA6"
-const NAVY = "#0D1B3D"
-const ORANGE = "#FC4E00"
-const SOFT = "#EAF0FC"
+const BLUE = palette.blue
+const NAVY = palette.navy
+const ORANGE = palette.orange
+const SOFT = palette.blueSoft
 const GLASS = "#BFD6F7"
 const TIRE = "#1B2130"
 const RIM = "#C9CED8"
+// Shared scene: the lot and van illustrations sit side by side, so they share one sky, ground and shadow
+const SCENE_GROUND = 290
+const GROUND = "#D5DBE4"
+const CURB = "#B7C3D6"
+const SHADOW = "#BFD6F7"
+
+function Ground() {
+  return (
+    <g>
+      <rect y={SCENE_GROUND} width="640" height={360 - SCENE_GROUND} fill={GROUND} />
+      <rect y={SCENE_GROUND - 4} width="640" height="6" fill={CURB} />
+    </g>
+  )
+}
 
 type IllustrationProps = {
   className?: string
@@ -26,7 +41,7 @@ function Wheel({ cx, cy, r }: { cx: number; cy: number; r: number }) {
 // Soap bubbles: [x, y, radius]
 function Foam({ bubbles }: { bubbles: [number, number, number][] }) {
   return (
-    <g fill="#FFFFFF" stroke="#9CC8FF" strokeWidth="2">
+    <g fill={palette.surface} stroke={palette.sky} strokeWidth="2">
       {bubbles.map(([x, y, r]) => (
         <circle key={`${x}-${y}`} cx={x} cy={y} r={r} />
       ))}
@@ -40,7 +55,7 @@ function Van() {
     <g>
       <path
         d="M40 230 V70 Q40 50 60 50 H470 Q492 50 503 66 L548 132 Q556 144 572 148 L590 152 Q606 156 606 172 V222 Q606 236 592 236 H54 Q40 236 40 222Z"
-        fill="#FFFFFF"
+        fill={palette.surface}
         stroke={NAVY}
         strokeWidth="4"
       />
@@ -56,10 +71,10 @@ function Van() {
       <circle cx="196" cy="164" r="5" fill={BLUE} />
       <image href={site.logo.src} x="62" y="66" width="168" height="85" />
       <circle cx="80" cy="186" r="10" fill={ORANGE} />
-      <text x="98" y="195" fontFamily="var(--font-titan), sans-serif" fontSize="26" fill={NAVY}>
+      <text x="98" y="195" fontFamily="var(--font-display), sans-serif" fontSize="26" fill={NAVY}>
         917-657-4535
       </text>
-      <text fontFamily="var(--font-kaushan), sans-serif" fontSize="34" fill={ORANGE}>
+      <text fontFamily="var(--font-script), sans-serif" fontSize="34" fill={ORANGE}>
         <tspan x="272" y="110">Come get</tspan>
         <tspan x="300" y="154">splash!</tspan>
       </text>
@@ -73,7 +88,7 @@ export function VanStreetIllustration({ className }: IllustrationProps) {
   return (
     <svg viewBox="0 0 640 360" className={className} role="img" aria-label="Illustration of the white Brooklyn Splash van parked in front of Brooklyn row houses">
       <rect width="640" height="360" fill={SOFT} />
-      <g fill="#FFFFFF" opacity="0.9">
+      <g fill={palette.surface} opacity="0.9">
         <ellipse cx="350" cy="26" rx="40" ry="10" />
         <ellipse cx="372" cy="18" rx="22" ry="10" />
       </g>
@@ -83,7 +98,7 @@ export function VanStreetIllustration({ className }: IllustrationProps) {
         <rect x="340" y="90" width="140" height="210" />
         <rect x="490" y="55" width="150" height="245" />
       </g>
-      <g fill="#FFFFFF" opacity="0.7">
+      <g fill={palette.surface} opacity="0.7">
         {[20, 70, 180, 230, 280, 360, 410, 510, 560].map((x) => (
           <g key={x}>
             <rect x={x} y="110" width="30" height="40" rx="3" />
@@ -91,22 +106,22 @@ export function VanStreetIllustration({ className }: IllustrationProps) {
           </g>
         ))}
       </g>
-      <rect y="300" width="640" height="60" fill="#D5DBE4" />
-      <rect y="296" width="640" height="6" fill="#B7C3D6" />
-      <g transform="translate(28 60) scale(0.9)">
+      <Ground />
+      <ellipse cx="330" cy="334" rx="250" ry="12" fill={SHADOW} />
+      <g transform="translate(28 88) scale(0.9)">
         <Van />
       </g>
     </svg>
   )
 }
 
-const brickRows = Array.from({ length: 11 }, (_, i) => i)
+const brickRows = Array.from({ length: 12 }, (_, i) => i)
 
 export function LotIllustration({ className }: IllustrationProps) {
   return (
     <svg viewBox="0 0 640 360" className={className} role="img" aria-label="Illustration of a car covered in foam at the Brooklyn Splash lot, under the Brooklyn Splash sign, with an orange bucket and a traffic cone">
-      <rect width="640" height="270" fill="#E4E8EF" />
-      <g stroke="#CFD6E1" strokeWidth="2">
+      <rect width="640" height={SCENE_GROUND} fill={SOFT} />
+      <g stroke="#D6E1F3" strokeWidth="2">
         {brickRows.map((row) => (
           <g key={row}>
             <path d={`M0 ${row * 24 + 24} H640`} />
@@ -116,12 +131,12 @@ export function LotIllustration({ className }: IllustrationProps) {
           </g>
         ))}
       </g>
-      <rect x="36" y="28" width="236" height="128" rx="6" fill="#FFFFFF" stroke={ORANGE} strokeWidth="5" />
+      <rect x="36" y="28" width="236" height="128" rx="6" fill={palette.surface} stroke={ORANGE} strokeWidth="5" />
       <image href={site.logo.src} x="52" y="38" width="204" height="103" />
-      <rect y="270" width="640" height="90" fill="#D5DBE4" />
-      <ellipse cx="330" cy="336" rx="230" ry="14" fill="#BFD6F7" />
+      <Ground />
+      <ellipse cx="330" cy="336" rx="230" ry="12" fill={SHADOW} />
       <path d="M48 322 L66 250 H78 L96 322Z" fill={ORANGE} />
-      <path d="M58 284 H86 L89 298 H55Z" fill="#FFFFFF" />
+      <path d="M58 284 H86 L89 298 H55Z" fill={palette.surface} />
       <rect x="38" y="318" width="68" height="10" rx="3" fill={ORANGE} />
       <g transform="translate(46 64)">
         <path
@@ -162,12 +177,17 @@ const frontRooftops: [number, number, number][] = [
   [596, 80, 64], [670, 100, 44],
 ]
 
-export function SkylineSilhouette({ className, fill = NAVY }: IllustrationProps & { fill?: string }) {
+// backOpacity sets the far rooftops and the bridge deck shading: lower it on light skies
+export function SkylineSilhouette({
+  className,
+  fill = NAVY,
+  backOpacity = 0.35,
+}: IllustrationProps & { fill?: string; backOpacity?: number }) {
   const ground = 150
   const towers = [900, 1270]
   return (
     <svg aria-hidden="true" viewBox="0 0 1440 170" preserveAspectRatio="xMidYMax slice" className={className}>
-      <g fill={fill} opacity="0.35">
+      <g fill={fill} opacity={backOpacity}>
         {backRooftops.map(([x, w, h]) => (
           <rect key={x} x={x} y={ground - h} width={w} height={h} />
         ))}
@@ -203,7 +223,7 @@ export function SkylineSilhouette({ className, fill = NAVY }: IllustrationProps 
           )}
         </g>
       </g>
-      <rect x="760" y="125" width="680" height={ground - 125} fill={fill} opacity="0.45" />
+      <rect x="760" y="125" width="680" height={ground - 125} fill={fill} opacity={backOpacity + 0.1} />
       <rect y={ground} width="1440" height="20" fill={fill} />
     </svg>
   )

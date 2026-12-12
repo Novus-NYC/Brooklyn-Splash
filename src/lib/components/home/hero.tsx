@@ -5,12 +5,14 @@ import { ctas, site } from "@/lib/data/site"
 import { ClockIcon, PinIcon, Stars, TagIcon, VanIcon } from "@/lib/components/ui/icons"
 import { SkylineSilhouette } from "@/lib/components/ui/illustrations"
 import Splash, { wideSplashHeight } from "@/lib/components/ui/splash"
+import { palette } from "@/lib/theme"
 
+// Phones show only address and hours, so the hero fits one screen: price and van are the next sections
 const facts = [
-  { Icon: PinIcon, title: site.address.street, text: `${site.address.city}, ${site.address.state} ${site.address.zip}` },
-  { Icon: VanIcon, title: "Mobile van", text: "Fleets, property and more" },
-  { Icon: TagIcon, title: `Washes from $${startingPrice}`, text: "Prices posted at the lot" },
-  { Icon: ClockIcon, title: site.hours.days, text: site.hours.time },
+  { Icon: PinIcon, title: site.address.street, text: `${site.address.city}, ${site.address.state} ${site.address.zip}`, phone: true },
+  { Icon: VanIcon, title: "Mobile van", text: "Fleets, property and more", phone: false },
+  { Icon: TagIcon, title: `Washes from $${startingPrice}`, text: "Prices posted at the lot", phone: false },
+  { Icon: ClockIcon, title: site.hours.days, text: site.hours.time, phone: true },
 ]
 
 export default function Hero() {
@@ -27,22 +29,24 @@ export default function Hero() {
         sizes="100vw"
         className="object-cover object-[62%_35%]"
       />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/0 md:via-ink/45" />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/70 to-ink/0 md:via-ink/60" />
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-ink/55 to-ink/0" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink/80 to-ink/0" />
+      {/* Sits on the wave: its base is a quarter of the wave height up, so the front wave hides it.
+          Its height keeps the drawing's own 1440 x 170 shape, so the bridge is never cropped. */}
       <SkylineSilhouette
-        fill="#FFFFFF"
-        className="absolute inset-x-0 bottom-[clamp(48px,6vw,110px)] h-[clamp(90px,11vw,170px)] w-full opacity-[0.22]"
+        fill={palette.surface}
+        className="absolute inset-x-0 bottom-[clamp(21px,2.95vw,59px)] h-[11.8vw] w-full opacity-[0.3]"
       />
 
-      <div className="wrap relative pb-32 pt-32 lg:pb-36">
+      <div className="wrap relative pb-32 pt-28 md:pt-32 lg:pb-36">
         <h1
           id="hero-title"
           className="max-w-[13ch] text-[clamp(42px,5.4vw,80px)] leading-[1.02] [text-shadow:3px_3px_0_rgba(0,0,0,0.35)]"
         >
-          Spotless cars, done the <span className="accent-word inline-block text-brand-orange-light">Brooklyn way.</span>
+          Spotless cars, done the <span className="accent-word block w-fit text-[1.25em] text-brand-orange-light">Brooklyn way.</span>
         </h1>
-        <p className="mt-5 max-w-[46ch] text-lg text-white/90 md:text-[19px]">
+        <p className="mt-7 max-w-[46ch] text-lg text-white/90 md:text-[19px]">
           Brushless hand washes and eco-friendly steam detailing, done by hand at our Brooklyn lot.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
@@ -67,13 +71,16 @@ export default function Hero() {
 
         <ul
           aria-label="At a glance"
-          className="mt-10 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-white/20 pt-6 md:pr-44 lg:grid-cols-4 lg:gap-x-0"
+          className="mt-10 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-white/10 pt-6 md:pr-44 lg:grid-cols-4 lg:gap-x-0"
         >
-          {facts.map(({ Icon, title, text }, i) => (
-            <li key={title} className={`flex items-start gap-3 ${i > 0 ? "lg:border-l lg:border-white/20 lg:pl-6" : ""}`}>
-              <Icon className="mt-0.5 size-7 shrink-0 text-brand-orange-light" />
-              <p className="text-sm leading-snug text-white/80 md:text-[15px]">
-                <b className="block text-white">{title}</b>
+          {facts.map(({ Icon, title, text, phone }, i) => (
+            <li
+              key={title}
+              className={`flex items-start gap-3 ${i > 0 ? "lg:border-l lg:border-white/10 lg:pl-6" : ""} ${phone ? "" : "max-md:hidden"}`}
+            >
+              <Icon className="mt-0.5 size-6 shrink-0 text-white/50" />
+              <p className="text-sm leading-snug text-white/65 md:text-[15px]">
+                <b className="block font-semibold text-white/90">{title}</b>
                 {text}
               </p>
             </li>
@@ -98,7 +105,7 @@ export default function Hero() {
         <path
           d="M556 36 C 440 34 300 56 120 108"
           fill="none"
-          stroke="#9CC8FF"
+          stroke={palette.sky}
           strokeWidth="3"
           strokeLinecap="round"
           opacity=".9"
@@ -120,14 +127,15 @@ export default function Hero() {
         className="absolute bottom-[18px] right-[max(3vw,14px)] z-[2] w-[84px] animate-rise md:bottom-[34px] md:w-[150px]"
       />
 
+      {/* The site's one wave: the same splash that closes every inner page hero */}
       <Splash
-        variant="wide"
         index={1}
-        back="#003CA6"
+        back={palette.blue}
         backOpacity={0.55}
-        edge="#FC4E00"
-        front="#F2F6FB"
-        accent="#FFFFFF"
+        edge={palette.orange}
+        front={palette.surface}
+        accent={palette.surface}
+        maxBursts={1}
         className={`absolute inset-x-0 -bottom-px ${wideSplashHeight}`}
       />
     </section>

@@ -5,16 +5,16 @@ import { ctas } from "@/lib/data/site"
 import { ArrowIcon, VanIcon } from "@/lib/components/ui/icons"
 import Reveal from "@/lib/components/ui/reveal"
 import Splash, { wideSplashHeight } from "@/lib/components/ui/splash"
+import { palette } from "@/lib/theme"
 
 export default function MobileSection() {
   return (
     <section id="mobile" aria-labelledby="mobile-title" className="bubbles bg-brand-blue text-white">
       <Splash
-        variant="wide"
         index={1}
         flip
         back="#2F66C8"
-        front="#FFFFFF"
+        front={palette.surface}
         accent="#2F66C8"
         className={`-mt-px ${wideSplashHeight}`}
       />
@@ -57,7 +57,7 @@ export default function MobileSection() {
           </div>
         </Reveal>
       </div>
-      <Splash variant="wide" back="#2F66C8" front="#F2F6FB" accent="#DCE9FB" className={`-mb-px ${wideSplashHeight}`} />
+      <Splash back="#2F66C8" front={palette.canvas} accent="#DCE9FB" className={`-mb-px ${wideSplashHeight}`} />
     </section>
   )
 }
