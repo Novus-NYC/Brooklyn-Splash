@@ -2,52 +2,39 @@ import Image from "next/image"
 import Link from "next/link"
 import { startingPrice } from "@/lib/data/packages"
 import { ctas } from "@/lib/data/site"
+import HeroClip from "@/lib/components/ui/hero-clip"
 import PageHero, { heroFrameClass, heroStickerClass } from "@/lib/components/layout/page-hero"
 
 const frameClass = `absolute ${heroFrameClass}`
 
-// Foam, then the finish: real photos from customer reviews
-function WashCollage() {
+// The foam going on (a real clip from the lot), then the finish (a customer's photo)
+function WashScene() {
   return (
-    <div className="relative mx-auto aspect-[10/9] w-full max-w-[320px] sm:max-w-[520px] md:mr-0">
-      <div className={`${frameClass} left-0 top-[8%] w-[74%] -rotate-2`}>
-        <div className="relative aspect-[16/10]">
-          <Image
-            src="/images/review-boruch-foam.jpg"
-            alt="A crew member spraying foam over a white car at the lot"
-            fill
-            preload
-            sizes="(min-width: 1240px) 380px, (min-width: 768px) 34vw, 70vw"
-            className="object-cover object-[60%_center]"
-          />
-        </div>
+    <div className="relative mx-auto aspect-[10/9] w-full max-w-[360px] sm:max-w-[520px] md:mr-0">
+      <div className={`${frameClass} left-0 top-0 w-[58%]`}>
+        <HeroClip
+          video="/videos/clip-kia-foam.mp4"
+          poster="/videos/clip-kia-foam-poster.jpg"
+          label="A crew member foaming a white Kia at the Montauk Ave lot"
+          end={6}
+          className="aspect-[4/5]"
+        />
       </div>
-      <div className={`${frameClass} right-0 top-0 w-[38%] rotate-3`}>
+      <div className={`${frameClass} bottom-0 right-0 w-[46%]`}>
         <div className="relative aspect-[3/4]">
           <Image
             src="/images/review-sean-lexus.jpg"
             alt="A black Lexus coupe gleaming in the sun after its wash"
             fill
-            sizes="(min-width: 1024px) 200px, 36vw"
-            className="object-cover object-[50%_85%]"
-          />
-        </div>
-      </div>
-      <div className={`${frameClass} bottom-0 right-[10%] w-[44%] -rotate-1`}>
-        <div className="relative aspect-[4/3]">
-          <Image
-            src="/images/review-imtiaz-rav4.jpg"
-            alt="A white and black Toyota RAV4 after its wash"
-            fill
-            sizes="(min-width: 1024px) 230px, 42vw"
+            sizes="(min-width: 1240px) 240px, (min-width: 768px) 20vw, 44vw"
             className="object-cover object-[50%_80%]"
           />
         </div>
       </div>
       {/* A sticker that jumps to the packages */}
-      <a href="#packages" className={`absolute bottom-[6%] left-[2%] -rotate-6 px-5 py-3 hover:-rotate-3 ${heroStickerClass}`}>
+      <a href="#packages" className={`absolute right-0 top-[3%] px-5 py-3 ${heroStickerClass}`}>
         <span className="block text-sm font-bold text-muted">Washes from</span>
-        <span className="block font-display text-[clamp(32px,3.4vw,44px)] leading-none">${startingPrice}+</span>
+        <span className="block font-display text-[clamp(30px,3.4vw,44px)] leading-none">${startingPrice}+</span>
       </a>
     </div>
   )
@@ -57,7 +44,6 @@ export default function ServicesHero() {
   return (
     <PageHero
       id="services-title"
-      eyebrow="Services & prices"
       title={
         <>
           Every wash, <span className="accent-word inline-block text-brand-orange-light">by hand.</span>
@@ -69,7 +55,7 @@ export default function ServicesHero() {
           {ctas.book.label}
         </Link>
       }
-      art={<WashCollage />}
+      art={<WashScene />}
     />
   )
 }
