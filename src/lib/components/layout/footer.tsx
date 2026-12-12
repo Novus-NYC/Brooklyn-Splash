@@ -12,9 +12,8 @@ export default function Footer() {
 
   return (
     <footer className="text-navy-text">
-      {/* The skyline rises straight out of the navy footer, no wave.
-          The sky turns blue under a closing CTA band, see .footer-sky in globals.css */}
-      <div aria-hidden="true" className="footer-sky bg-surface">
+      {/* The skyline rises straight out of the navy footer, no wave. Every page ends on white, so the sky is white. */}
+      <div aria-hidden="true" className="bg-surface">
         <SkylineSilhouette fill={palette.navy} backOpacity={0.12} className="-mb-px block h-[clamp(120px,14vw,230px)] w-full" />
       </div>
 

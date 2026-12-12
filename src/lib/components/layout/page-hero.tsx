@@ -11,25 +11,22 @@ type PageHeroProps = {
   actions?: React.ReactNode
   // Right-hand artwork, different on every page
   art: React.ReactNode
-  tone?: "navy" | "blue"
   // Background of the section below, so the splash runs straight into it
   next?: "canvas" | "surface"
 }
 
-const tones = {
-  navy: { section: "bg-navy", back: palette.blue },
-  blue: { section: "bg-brand-blue", back: palette.navy },
-}
+// Hero art pieces: photos in a white frame, and white stickers that link somewhere (orange stays for buttons)
+export const heroFrameClass = "overflow-hidden rounded-2xl ring-[5px] ring-white shadow-md"
+export const heroStickerClass = "rounded-2xl bg-white text-navy shadow-md transition hover:bg-brand-blue-soft"
 
-// Shared hero for every page except the homepage: same structure, its own art and tone.
-export default function PageHero({ id, eyebrow, title, lead, actions, art, tone = "navy", next = "canvas" }: PageHeroProps) {
-  const colors = tones[tone]
+// Shared hero for every page except the homepage: same navy structure, its own art.
+export default function PageHero({ id, eyebrow, title, lead, actions, art, next = "canvas" }: PageHeroProps) {
   return (
-    <section aria-labelledby={id} className={`bubbles relative overflow-hidden text-white ${colors.section}`}>
-      <div className="wrap grid items-center gap-x-14 gap-y-12 pb-2 pt-28 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:pt-36">
+    <section aria-labelledby={id} className="bubbles relative overflow-hidden bg-navy text-white">
+      <div className="wrap grid items-center gap-x-14 gap-y-8 pb-2 pt-28 md:gap-y-12 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:pt-36">
         <div>
-          <p className="flex items-center gap-3 text-sm font-bold uppercase tracking-[2.5px] text-brand-orange-light">
-            <span aria-hidden="true" className="h-[3px] w-9 rounded-full bg-brand-orange-light" />
+          <p className="flex items-center gap-3 text-sm font-bold uppercase tracking-[2.5px] text-brand-sky">
+            <span aria-hidden="true" className="h-[3px] w-9 rounded-full bg-brand-sky" />
             {eyebrow}
           </p>
           <h1
@@ -58,7 +55,7 @@ export default function PageHero({ id, eyebrow, title, lead, actions, art, tone 
 
       <Splash
         index={0}
-        back={colors.back}
+        back={palette.blue}
         backOpacity={0.55}
         edge={palette.orange}
         front={next === "canvas" ? palette.canvas : palette.surface}
