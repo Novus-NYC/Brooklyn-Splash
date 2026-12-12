@@ -5,6 +5,12 @@ import GiftCertificate from "./gift-certificate"
 import { ArrowIcon, PhoneIcon } from "@/lib/components/ui/icons"
 import Reveal from "@/lib/components/ui/reveal"
 
+const bookingSteps = [
+  { title: "Pick your wash", text: "The lot, the mobile van or a gift certificate." },
+  { title: "Send it as a text", text: "The form fills in a text message to us. You press send." },
+  { title: "We confirm", text: "We call or text you back to set a time." },
+]
+
 export default function ClosingCta() {
   return (
     <section id="book" aria-labelledby="closing-title" className="band bg-surface">
@@ -16,7 +22,23 @@ export default function ClosingCta() {
           <p className="lead mt-5">
             Tell us what you need and we’ll call or text to confirm. Or just pull up to the lot.
           </p>
-          <a href={site.phone.tel} className="btn btn-outline mt-7">
+          {/* Mirrors what the form does: it opens a text message, then the crew confirms */}
+          <h3 className="mt-9 text-[19px]">How booking works</h3>
+          <ol className="mt-4 grid gap-4">
+            {bookingSteps.map(({ title, text }, i) => (
+              <li key={title} className="flex gap-4">
+                <span aria-hidden="true" className="grid size-9 flex-none place-items-center rounded-full bg-navy font-display text-white">
+                  {i + 1}
+                </span>
+                <p className="pt-1 leading-snug">
+                  <b className="block">{title}</b>
+                  <span className="text-muted">{text}</span>
+                </p>
+              </li>
+            ))}
+          </ol>
+
+          <a href={site.phone.tel} className="btn btn-outline mt-8">
             <PhoneIcon className="size-5" />
             Call {site.phone.display}
           </a>

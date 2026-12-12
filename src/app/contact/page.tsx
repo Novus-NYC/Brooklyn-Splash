@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import BookingForm, { type Place } from "@/lib/components/booking/booking-form"
 import PageHero from "@/lib/components/layout/page-hero"
-import { ClockIcon, PhoneIcon, PinIcon } from "@/lib/components/ui/icons"
+import { ArrowIcon, ClockIcon, PhoneIcon, PinIcon } from "@/lib/components/ui/icons"
 import Reveal from "@/lib/components/ui/reveal"
 import { ctas, site } from "@/lib/data/site"
 
@@ -58,7 +58,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
               href={`${ctas.van.href}#book`}
               className="absolute bottom-0 right-4 rotate-3 rounded-[14px] bg-brand-orange px-4 py-2.5 font-display text-[clamp(18px,2vw,22px)] text-ink shadow-[0_12px_28px_rgba(0,0,0,0.35)] transition hover:rotate-1 hover:bg-brand-orange-hover"
             >
-              Or we come to you →
+              Or we come to you <ArrowIcon />
             </a>
           </div>
         }

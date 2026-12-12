@@ -1,17 +1,23 @@
 "use client"
 
 import { useId, useState } from "react"
-import { packages, vehicleSizes } from "@/lib/data/packages"
+import { packages, vehicleSizes, type VehicleSize } from "@/lib/data/packages"
 import { site } from "@/lib/data/site"
-import { ArrowIcon } from "@/lib/components/ui/icons"
+import { ArrowIcon, GiftIcon, PinIcon, VanIcon } from "@/lib/components/ui/icons"
+import { cardStyles } from "@/components/ui/card"
+import { cn } from "@/lib/utils"
 
 export type Place = "lot" | "van" | "gift"
 
-const placeOptions: { id: Place; label: string; hint: string }[] = [
-  { id: "lot", label: "At the lot", hint: site.address.street },
-  { id: "van", label: "Mobile van", hint: "Pressure washing" },
-  { id: "gift", label: "Gift certificate", hint: "For any package" },
+const placeOptions: { id: Place; label: string; hint: string; Icon: typeof PinIcon }[] = [
+  { id: "lot", label: "At the lot", hint: site.address.street, Icon: PinIcon },
+  { id: "van", label: "Mobile van", hint: "Pressure washing", Icon: VanIcon },
+  { id: "gift", label: "Gift certificate", hint: "For any package", Icon: GiftIcon },
 ]
+
+// Choice tiles: a light blue fill and blue border mark the selected one
+const choiceClass =
+  "cursor-pointer rounded-btn border-2 border-line bg-white transition-colors hover:border-slate-300 has-[:checked]:border-brand-blue has-[:checked]:bg-brand-blue-soft has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-orange"
 
 const fieldClass =
   "mt-1.5 block min-h-12 w-full rounded-btn border border-line bg-surface px-3.5 text-base text-ink placeholder:text-muted/70 focus-visible:border-brand-blue aria-[invalid=true]:border-error"
@@ -29,7 +35,7 @@ export default function BookingForm({ initialPlace = "lot", headingLevel: Headin
   const [step, setStep] = useState<1 | 2>(1)
   const [place, setPlace] = useState<Place>(initialPlace)
   const [pkg, setPkg] = useState(packages.find((p) => p.popular)?.name ?? packages[0].name)
-  const [size, setSize] = useState<string>(vehicleSizes[0].id)
+  const [size, setSize] = useState<VehicleSize>(vehicleSizes[0].id)
   const [name, setName] = useState("")
   const [phone, setPhone] = useState("")
   const [when, setWhen] = useState("")
@@ -69,8 +75,13 @@ export default function BookingForm({ initialPlace = "lot", headingLevel: Headin
     window.location.href = `${site.phone.sms}?&body=${encodeURIComponent(body)}`
   }
 
+  const selectedPackage = packages.find((p) => p.name === pkg)
+  const sizeName = vehicleSizes.find((s) => s.id === size)?.label
+  const summary = { lot: `${pkg}, ${sizeName}`, van: "Mobile pressure washing", gift: "Gift certificate" }[place]
+  const summaryPrice = place === "lot" && selectedPackage ? `$${selectedPackage.prices[size]}` : null
+
   return (
-    <form onSubmit={handleSubmit} noValidate aria-labelledby={`${id}-title`} className="rounded-[20px] border border-line bg-surface p-6 sm:p-8">
+    <form onSubmit={handleSubmit} noValidate aria-labelledby={`${id}-title`} className={cn(cardStyles(), "p-6 sm:p-8")}>
       <div className="flex items-baseline justify-between gap-4">
         <Heading id={`${id}-title`} className="text-[22px]">
           {step === 1 ? "Your wash" : "Your details"}
@@ -84,25 +95,25 @@ export default function BookingForm({ initialPlace = "lot", headingLevel: Headin
       </div>
 
       {step === 1 ? (
-        <div className="mt-6 grid gap-5">
+        <div className="mt-6 grid gap-6">
           <fieldset>
             <legend className="text-sm font-bold">Where</legend>
-            <div className="mt-1.5 grid gap-2 sm:grid-cols-3">
-              {placeOptions.map((option) => (
-                <label
-                  key={option.id}
-                  className="flex min-h-14 cursor-pointer flex-col justify-center rounded-btn border border-line px-3.5 py-2 has-[:checked]:border-navy has-[:checked]:bg-navy has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-orange"
-                >
+            <div className="mt-2 grid gap-2 sm:grid-cols-3">
+              {placeOptions.map(({ id: optionId, label, hint, Icon }) => (
+                <label key={optionId} className={`${choiceClass} flex min-h-14 items-center gap-3 px-3.5 py-3 sm:flex-col sm:items-start sm:gap-2`}>
                   <input
                     type="radio"
                     name={`${id}-place`}
-                    value={option.id}
-                    checked={place === option.id}
-                    onChange={() => setPlace(option.id)}
+                    value={optionId}
+                    checked={place === optionId}
+                    onChange={() => setPlace(optionId)}
                     className="sr-only"
                   />
-                  <span className="font-bold">{option.label}</span>
-                  <span className="text-sm opacity-75">{option.hint}</span>
+                  <Icon className="size-6 shrink-0 text-brand-blue" />
+                  <span className="leading-tight">
+                    <span className="block font-bold">{label}</span>
+                    <span className="text-sm text-muted">{hint}</span>
+                  </span>
                 </label>
               ))}
             </div>
@@ -110,39 +121,71 @@ export default function BookingForm({ initialPlace = "lot", headingLevel: Headin
 
           {place === "lot" && (
             <>
-              <div>
-                <label htmlFor={`${id}-package`} className="text-sm font-bold">
-                  Package
-                </label>
-                <select id={`${id}-package`} value={pkg} onChange={(e) => setPkg(e.target.value)} className={fieldClass}>
+              <fieldset>
+                <legend className="text-sm font-bold">Vehicle size</legend>
+                <div className="mt-2 grid grid-cols-3 gap-1 rounded-full bg-sunk p-1">
+                  {vehicleSizes.map((option) => (
+                    <label
+                      key={option.id}
+                      className="flex min-h-11 cursor-pointer items-center justify-center rounded-full px-2 text-[15px] font-bold text-muted transition-colors hover:text-ink has-[:checked]:bg-navy has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-orange"
+                    >
+                      <input
+                        type="radio"
+                        name={`${id}-size`}
+                        value={option.id}
+                        checked={size === option.id}
+                        onChange={() => setSize(option.id)}
+                        className="sr-only"
+                      />
+                      {option.label}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend className="text-sm font-bold">Package</legend>
+                <div className="mt-2 grid gap-2">
                   {packages.map((p) => (
-                    <option key={p.name} value={p.name}>
-                      {p.name}
-                    </option>
+                    <label key={p.name} className={`${choiceClass} flex items-center gap-4 px-4 py-3`}>
+                      <input
+                        type="radio"
+                        name={`${id}-package`}
+                        value={p.name}
+                        checked={pkg === p.name}
+                        onChange={() => setPkg(p.name)}
+                        className="sr-only"
+                      />
+                      <span className="min-w-0 flex-1 leading-tight">
+                        <span className="flex flex-wrap items-center gap-x-2 font-bold">
+                          {p.name}
+                          {p.popular && <span className="text-sm font-semibold text-brand-blue">Most popular</span>}
+                        </span>
+                        <span className="text-sm text-muted">{p.highlights[0]}</span>
+                      </span>
+                      <span className="shrink-0 font-display text-[22px] text-ink">${p.prices[size]}+</span>
+                    </label>
                   ))}
-                </select>
-              </div>
-              <div>
-                <label htmlFor={`${id}-size`} className="text-sm font-bold">
-                  Vehicle size
-                </label>
-                <select id={`${id}-size`} value={size} onChange={(e) => setSize(e.target.value)} className={fieldClass}>
-                  {vehicleSizes.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
+                </div>
+              </fieldset>
             </>
           )}
 
-          <button type="submit" className="btn btn-primary group mt-1 w-full">
-            Next <ArrowIcon />
+          <button type="submit" className="btn btn-primary group w-full">
+            Next: your details <ArrowIcon />
           </button>
         </div>
       ) : (
         <div className="mt-6 grid gap-5">
+          <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-btn bg-brand-blue-soft px-4 py-3">
+            <span>
+              <span className="font-bold">{summary}</span>
+              {summaryPrice && <span className="text-muted"> · from {summaryPrice}</span>}
+            </span>
+            <button type="button" onClick={() => setStep(1)} className="min-h-11 font-bold text-brand-blue underline underline-offset-4">
+              Edit
+            </button>
+          </p>
           <div>
             <label htmlFor={`${id}-name`} className="text-sm font-bold">
               Name <span className="font-normal text-muted">(required)</span>
